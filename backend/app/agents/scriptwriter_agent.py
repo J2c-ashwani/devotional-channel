@@ -30,17 +30,18 @@ class ScriptwriterAgent:
     def __init__(self):
         api_key = os.environ.get('GEMINI_API_KEY') or settings.GEMINI_API_KEY
         if api_key and api_key != "mock_key":
-            self.client = genai.Client(api_key=api_key)
+            self.client = genai.Client(api_key=api_key, http_options={'timeout': 35000})
             self.model_name = 'gemini-3.8-flash'
         else:
             os.environ['GOOGLE_APPLICATION_CREDENTIALS'] = os.environ.get(
                 'GOOGLE_APPLICATION_CREDENTIALS',
-                '/Users/ashwanikumar/Downloads/devotional/service-account.json'
+                str(settings.BASE_DIR / 'service-account.json')
             )
             self.client = genai.Client(
                 vertexai=True,
                 project=settings.GOOGLE_CLOUD_PROJECT or 'devotional-youtube-514907',
-                location=settings.GOOGLE_CLOUD_LOCATION or 'global'
+                location=settings.GOOGLE_CLOUD_LOCATION or 'global',
+                http_options={'timeout': 35000}
             )
             self.model_name = 'gemini-2.5-flash'
 
@@ -106,47 +107,34 @@ Return a STRICT JSON object with this exact structure:
 }}
 """
         import time
-        from pathlib import Path
         last_err = None
 
-        # Retry primary Gemini model + Vertex AI global gemini-2.5-flash backup before template fallback
-        attempts = [(self.client, self.model_name)]
-        sa_path = Path(os.environ.get("GOOGLE_APPLICATION_CREDENTIALS") or (settings.BASE_DIR / "service-account.json"))
-        if sa_path.exists() and not getattr(self.client, "vertexai", False):
-            os.environ.setdefault("GOOGLE_APPLICATION_CREDENTIALS", str(sa_path))
-            v_client = genai.Client(
-                vertexai=True,
-                project=settings.GOOGLE_CLOUD_PROJECT or "devotional-youtube-514907",
-                location=settings.GOOGLE_CLOUD_LOCATION or "global",
-            )
-            attempts.append((v_client, "gemini-2.5-flash"))
-
-        for client_obj, model_id in attempts:
-            for retry_idx in range(3):
-                try:
-                    response = client_obj.models.generate_content(
-                        model=model_id,
-                        contents=prompt,
-                        config=types.GenerateContentConfig(
-                            response_mime_type="application/json",
-                            temperature=0.3
-                        )
+        # Retry primary Gemini model (bounded 35s HTTP timeout) up to 2 attempts before deterministic fallback
+        for retry_idx in range(2):
+            try:
+                response = self.client.models.generate_content(
+                    model=self.model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        temperature=0.3
                     )
-                    data = json.loads(response.text)
+                )
+                data = json.loads(response.text)
 
-                    # Enforce per-scene duration cap (12s-15s for Vertex Omni 1.2 Flash) & total 60-90s floor
-                    for s in data.get("scenes", []):
-                        s["duration_sec"] = min(15.0, max(12.0, float(s.get("duration_sec", 12.0))))
-                        s.setdefault("render_mode", "vertex_omni_t2v")
-                    total_dur = sum(s.get("duration_sec", 12.0) for s in data.get("scenes", []))
-                    if total_dur < self.MIN_DURATION_SEC and data.get("scenes"):
-                        continue
-                    data["estimated_duration_sec"] = total_dur
-                    return data
-                except Exception as e:
-                    last_err = e
-                    print(f"⚠️ ScriptwriterAgent {model_id} attempt {retry_idx+1}/3 failed: {e}")
-                    time.sleep(2 * (retry_idx + 1))
+                # Enforce per-scene duration cap (12s-15s for Vertex Omni 1.2 Flash) & total 60-90s floor
+                for s in data.get("scenes", []):
+                    s["duration_sec"] = min(15.0, max(12.0, float(s.get("duration_sec", 12.0))))
+                    s.setdefault("render_mode", "vertex_omni_t2v")
+                total_dur = sum(s.get("duration_sec", 12.0) for s in data.get("scenes", []))
+                if total_dur < self.MIN_DURATION_SEC and data.get("scenes"):
+                    continue
+                data["estimated_duration_sec"] = total_dur
+                return data
+            except Exception as e:
+                last_err = e
+                print(f"⚠️ ScriptwriterAgent {self.model_name} attempt {retry_idx+1}/2 failed: {e}")
+                time.sleep(2 * (retry_idx + 1))
 
         print(f"⚠️ ScriptwriterAgent API fallback to ScreenplayEngine: {last_err}")
         return ScreenplayEngine.generate_short_script(topic, canonical_source)
