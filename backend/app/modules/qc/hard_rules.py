@@ -103,6 +103,18 @@ class HardRuleEnforcer:
                         f"Topic Alignment Failure: Generated script describes Dhanurbhanga (Part 1), "
                         f"which does not match topic '{topic_title}'."
                     )
+                if not any(k in topic_title for k in ("भीष्म", "शांतनु", "सत्यवती", "देवव्रत")) and (
+                    "कुरुवंश का वह प्रलयंकारी दिन" in screenplay_full or "निषादराज सत्यवती का विवाह" in screenplay_full
+                ):
+                    return (
+                        f"Topic Alignment Failure: Generated script fell back to Bhishma Pratigya template "
+                        f"instead of topic '{topic_title}'."
+                    )
+                if not any(k in topic_title for k in ("नीलकंठ", "शिव", "विष")) and "कालकूट विष" in screenplay_full:
+                    return (
+                        f"Topic Alignment Failure: Generated script fell back to Neelkantha template "
+                        f"instead of topic '{topic_title}'."
+                    )
                 if "घटोत्कच" not in topic_title and "घटोत्कच" in screenplay_full:
                     return (
                         f"Topic Alignment Failure: Generated script fell back to Ghatotkacha template "
