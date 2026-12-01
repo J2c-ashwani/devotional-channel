@@ -59,7 +59,262 @@ class ScreenplayEngine:
                 {"scene_index": 6, "scene_name": "Tribute & Karna Hook", "duration_sec": 12.0, "render_mode": "vertex_omni_t2v", "is_pure_narrator": True, "narrator_text_hindi": conclusion, "visual_description_english": "Sacred temple Shankh resonance over Hastinapur arena glowing at sunrise teasing warrior Karna's arrival"}
             ]
             duration = 75.0
-        elif "धनुष" in topic_title or "जनक" in topic_title or "राम" in topic_title or "सीता" in topic_title:
+        elif "वन गमन" in topic_title or "निषादराज मिलन" in topic_title or "सरयू तट" in topic_title:
+            return cls._build_omni_episode(
+                "वन गमन का करुण दृश्य! पिता के वचन हेतु श्री राम, सीता और लक्ष्मण अयोध्या से चल दिए!",
+                "सरयू तट पर रोते अयोध्यावासियों को छोड़ श्री राम श्रृंगवेरपुर में अपने सखा निषादराज गुह से मिले।",
+                "निषादराज गुह ने भावुक होकर राज्य अर्पित किया, पर प्रभु श्री राम ने वनवास धर्म का वचन दोहराया।",
+                "लक्ष्मण और निषादराज रातभर जागकर सोते हुए श्री राम के मर्म को याद कर सनातन धर्म पर संवाद करते रहे।",
+                "अगले प्रातः वे गंगा पार करेंगे—किस नाविक ने प्रभु के चरण धोए बिना नाव पर बैठाने से मना किया? जानिए भाग 6 में!",
+                [
+                    (1, "Ayodhya Departure", 12.0, True, "पिता के वचन हेतु श्री राम, सीता और लक्ष्मण अयोध्या से वन की ओर चल दिए!", None, "", "Prince Shri Rama wearing Surya-vamsha Kirita Mukuta golden crown walking serenely in saffron hermit robes with Mata Sita and Lakshmana past weeping citizens of Ayodhya at dawn"),
+                    (2, "Saryu Farewell", 12.0, True, "सरयू तट पर शोकमग्न नगरवासियों को शांत कर प्रभु श्री राम श्रृंगवेरपुर पहुँचे।", None, "", "Golden mist rising off the sacred river Saryu as weeping Ayodhya devotees bow from the shore toward departing Shri Rama"),
+                    (3, "Guha Welcomes Rama", 15.0, False, "", "निषादराज गुह", "हे प्रभु! यह सारा राज्य आपका ही है—कृपया कुटिया में ही विश्राम कीजिए!", "Close-up talking head of loyal tribal chieftain Nishadaraj Guha with silver-streaked beard folded hands in deep devotion looking at Shri Rama under twilight forest canopy"),
+                    (4, "Shri Rama Reassures Guha", 15.0, False, "", "प्रभु श्री राम", "मित्र गुह! चौदह वर्ष का वनवास पिता का आदेश है, मैं केवल कंद-मूल ही ग्रहण करूँगा।", "Close-up talking head of serene Prince Shri Rama wearing golden Surya-vamsha Kirita Mukuta crown speaking gently with compassionate smile to Guha"),
+                    (5, "Vigil Beside Ganga", 12.0, False, "", "लक्ष्मण", "भैया राम बिना कारण दुःख सह रहे हैं—परंतु सत्य और धर्म कभी नहीं हारते!", "Night firelight close-up talking head of youthful prince Lakshmana speaking earnestly to Guha on holy river bank while Rama rests quietly in background"),
+                    (6, "Kevat Hook Outro", 12.0, True, "आगे किस भक्त ने चरण धोए बिना श्री राम को गंगा पार नहीं कराया? जानिए भाग 6 में!", None, "", "Sunrise breaking over wide glistening holy river Ganga with a humble wooden wooden ferry boat waiting near the ghat and sacred Shankh sound")
+                ],
+                [{"speaker": "निषादराज गुह", "line": "हे प्रभु! यह सारा राज्य आपका ही है!"}, {"speaker": "प्रभु श्री राम", "line": "चौदह वर्ष का वनवास पिता का सत्य वचन है।"}],
+            )
+        elif "केवट" in topic_title or "चरण धोकर" in topic_title:
+            return cls._build_omni_episode(
+                "गंगा तट पर अद्भुत लीला! एक साधारण नाविक केवट ने स्वयं भगवान श्री राम को नाव पर बैठाने से मना कर दिया!",
+                "केवट ने कहा—प्रभु के चरणों की धूल से पत्थर अहिल्या बन गई, मेरी लकड़ी की नाव भी स्त्री बन गई तो परिवार कैसे पालूँगा?",
+                "मर्यादा पुरुषोत्तम श्री राम मुस्कुराए और भक्त की शर्त मानकर काठ की कठौती में अपने दिव्य चरण पखारने दिए!",
+                "गंगा पार करने के बाद जब सीता माता ने उतराई देनी चाही, तो केवट ने चरणों में गिरकर केवल भक्ति वरदान मांगी!",
+                "भक्त और भगवान का यह प्रेम अमर हो गया! आगे पंचवटी में किस राक्षसी ने मर्यादा तोड़ी? जानिए भाग 7 में!",
+                [
+                    (1, "Ganga Ghat Arrival", 12.0, True, "गंगा तट पर एक साधारण नाविक केवट ने प्रभु श्री राम को नाव पर बैठाने से मना कर दिया!", None, "", "Golden sunrise on wide holy river Ganga as Shri Rama, Mata Sita and Lakshmana approach a humble wooden ferry boat"),
+                    (2, "Kevat Playful Condition", 15.0, False, "", "भक्त केवट", "प्रभु! आपकी चरण-धूल से पत्थर स्त्री बन गया! पहले अपने पांव धोने दीजिए, तभी नाव पर बैठाऊँगा!", "Close-up talking head of humble devotional boatman Kevat bowing playfully with tearful devotion on the river bank speaking clearly to Shri Rama"),
+                    (3, "Rama Smiles & Consents", 12.0, False, "", "प्रभु श्री राम", "हे भक्त! जैसा तुम्हें उचित लगे वैसा ही करो—शीघ्र हमें गंगा पार करा दो!", "Close-up talking head of smiling radiant Shri Rama in saffron robes and Surya-vamsha Kirita Mukuta golden crown looking affectionately at Kevat"),
+                    (4, "Washing Divine Feet", 15.0, True, "भगवान श्री राम मुस्कुराए और भक्त ने काठ की कठौती में प्रभु के पांव पखारकर चरणामृत पी लिया!", None, "", "Joyful boatman Kevat gently pouring sacred Ganga water in a wooden basin over the lotus feet of Shri Rama as Mata Sita smiles in golden-crimson glow"),
+                    (5, "Kevat Refuses Gold", 12.0, False, "", "भक्त केवट", "हे प्रभु! एक ही जाति के हम दोनों पार उतारने वाले हैं—मुझे धन नहीं, बस आपकी भक्ति चाहिए!", "Close-up talking head of Kevat folding hands humbly before Mata Sita and Shri Rama on opposite river bank refusing the offered golden ring"),
+                    (6, "Panchavati Hook", 12.0, True, "भक्त की उतराई से तीनों लोक धन्य हुए! आगे पंचवटी में क्या संकट आया? जानिए भाग 7 में!", None, "", "Golden twilight over lush ancient Panchavati forest hermitage by the Godavari river as distant temple Shankh echoes")
+                ],
+                [{"speaker": "भक्त केवट", "line": "पहले चरण धोने दीजिए प्रभु, तभी नाव पर बैठाऊँगा!"}, {"speaker": "प्रभु श्री राम", "line": "हे भक्त! जैसा तुम्हें उचित लगे वैसा ही करो!"}],
+            )
+        elif "शूर्पणखा" in topic_title or "पंचवटी" in topic_title:
+            return cls._build_omni_episode(
+                "पंचवटी की शांत कुटिया में लंकेश्वर रावण की बहन शूर्पणखा ने माया रचकर श्री राम के समक्ष विवाह प्रस्ताव रखा!",
+                "श्री राम ने मर्यादा समझाकर लक्ष्मण के पास भेजा, पर क्रोधित होकर शूर्पणखा माता सीता को खाने दौड़ी!",
+                "तब श्री राम के संकेत पर वीर लक्ष्मण ने तलवार निकालकर अधर्म के प्रतीक शूर्पणखा के नाक और कान काट दिए!",
+                "रोती-बिलखती शूर्पणखा लंका जा पहुँची और रावण के अहंकार को ललकारा—यही महाविनाश का कारण बना!",
+                "बहन के अपमान का बदला लेने रावण ने कौन-सा कपट रचा? जानिए भाग 8 में!",
+                [
+                    (1, "Panchavati Arrival", 12.0, True, "पंचवटी की कुटिया में लंकेश्वर रावण की बहन शूर्पणखा ने माया रचकर श्री राम को मोहित करना चाहा!", None, "", "Serene Panchavati bamboo ashram in glowing forest as golden-disguised demoness approaches Shri Rama and Mata Sita"),
+                    (2, "Surpanakha Boast", 12.0, False, "", "शूर्पणखा", "हे सुकुमार! मैं रावण की बहन हूँ—इस तपस्विनी को छोड़कर मुझसे विवाह कर लो!", "Close-up talking head of haughty sharp-eyed woman in dark crimson silk addressing Shri Rama arrogantly in forest grove"),
+                    (3, "Rama's Upright Reply", 15.0, False, "", "प्रभु श्री राम", "मैं विवाहित हूँ और माता सीता मेरी अर्द्धांगिनी हैं—अधर्म का मार्ग तुरंत त्याग दो!", "Close-up talking head of dignified Prince Shri Rama in hermit robes and golden Surya-vamsha Kirita Mukuta pointing calmly to Mata Sita beside him"),
+                    (4, "Lakshmana Action", 15.0, False, "", "वीर लक्ष्मण", "अधर्म की इतनी दुष्टता! पंचवटी की मर्यादा भंग करने का दंड तुम्हें अभी मिलेगा!", "Heroic youthful Lakshmana in hermit silk drawing gleaming celestial sword with blazing protective resolve as the demoness bares fangs toward Sita"),
+                    (5, "Warning to Lanka", 12.0, True, "अधर्म का मानमर्दन हुआ और अपमानित शूर्पणखा रावण की लंका की ओर चीखती भागी!", None, "", "Distraught dark silhouette fleeing stormily across twilight skies toward golden towering spires of Lanka"),
+                    (6, "Golden Deer Hook", 12.0, True, "बहन के अपमान के बाद रावण ने स्वर्ण मृग का कौन-सा कपट रचा? जानिए भाग 8 में!", None, "", "Mysterious glowing golden deer appearing briefly behind dark forest trees as ominous thunder and Shankh sound echo")
+                ],
+                [{"speaker": "शूर्पणखा", "line": "हे सुकुमार! मुझसे विवाह कर लो!"}, {"speaker": "वीर लक्ष्मण", "line": "मर्यादा भंग करने का दंड तुम्हें अभी मिलेगा!"}],
+            )
+        elif "स्वर्ण मृग" in topic_title or "सीता हरण" in topic_title or "लक्ष्मण रेखा" in topic_title:
+            return cls._build_omni_episode(
+                "पंचवटी में एक मायावी स्वर्ण मृग दिखा—यह राक्षस मारीच और लंकापति रावण का सबसे बड़ा कपट था!",
+                "माता सीता की इच्छा पर श्री राम मृग के पीछे गए, और मरते समय मारीच ने राम की आवाज में 'हा लक्ष्मण!' पुकारा!",
+                "लक्ष्मण रक्षा-रेखा खींचकर निकले, तभी तपस्वी वेश में रावण आया और भिक्षा के बहाने माता सीता का हरण कर लिया!",
+                "आकाश मार्ग से ले जाते समय सीता माता ने अपने आभूषण गिराए—किस महावीर पक्षी ने रावण से युद्ध किया?",
+                "आगे पक्षीराज जटायु का वह अंतिम आकाश युद्ध देखिए भाग 9 में!",
+                [
+                    (1, "Golden Deer Illusion", 12.0, True, "पंचवटी में दिखा अद्भुत स्वर्ण मृग—जो असल में रावण और मायावी मारीच का भयानक छल था!", None, "", "Shimmering magical golden spotted deer leaping gracefully past Panchavati cottage glow as Mata Sita gazes in wonder"),
+                    (2, "Maricha Deceptive Cry", 12.0, True, "श्री राम के बाण से गिरे मारीच ने मरते समय छल से पुकारा—'हा लक्ष्मण! हा सीते!'", None, "", "Dark forest clearing where golden deer illusion shatters into demon Maricha struck by golden arrow mimicking Rama's cry"),
+                    (3, "Lakshmana Draws Rekha", 15.0, False, "", "वीर लक्ष्मण", "भाभी माँ! यह मायावी छल है! फिर भी मैं यह अभेद्य रेखा खींचकर जाता हूँ—इसे पार मत करना!", "Close-up talking head of anxious loyal Lakshmana bowing before Mata Sita as blazing golden protective Lakshmana Rekha line ignites in earth"),
+                    (4, "Ravana Disguised", 15.0, False, "", "रावण (छल रूप)", "हे पुत्री! साधु को रेखा के भीतर से नहीं, बाहर आकर भिक्षा दो—वरना तपस्वी लौट जाएगा!", "Close-up talking head of sly fierce king disguised as orange-robed wandering ascetic speaking menacingly outside the glowing golden line"),
+                    (5, "Abduction in Sky", 12.0, True, "रेखा पार करते ही रावण ने पुष्पक विमान में माता सीता का हरण कर लिया और धरती कांप उठी!", None, "", "Stormy dark skies with golden Pushpaka Vimana rising amidst swirling clouds as Mata Sita cries out for Shri Rama"),
+                    (6, "Jatayu Hook", 12.0, True, "आकाश में रावण का मार्ग किस महावीर पक्षीराज ने रोका? जानिए भाग 9 में!", None, "", "Enormous glowing golden-winged eagle king soaring fiercely toward dark storm clouds with mighty Shankh resonance")
+                ],
+                [{"speaker": "वीर लक्ष्मण", "line": "मैं यह अभेद्य रेखा खींचता हूँ—इसे पार मत करना!"}, {"speaker": "रावण", "line": "बाहर आकर भिक्षा दो!"}],
+            )
+        elif "जटायु" in topic_title:
+            return cls._build_omni_episode(
+                "जब रावण माता सीता को हरकर आकाश मार्ग से ले जा रहा था, तब वृद्ध पक्षीराज जटायु वज्र की भांति टकरा गए!",
+                "रावण के रथ और धनुष को टुकड़े-टुकड़े कर जटायु ने अधर्म से जीवन की अंतिम सांस तक संग्राम किया!",
+                "अंत में रावण की चंद्रहास तलवार से पंख कटने पर भी जटायु ने प्राण रोके रखे—जब तक श्री राम वहाँ न पहुँचे!",
+                "श्री राम ने रोते हुए जटायु को पिता समान गोद में उठाया और अपने हाथों से उनका अंतिम संस्कार किया!",
+                "सच्चे धर्मयोद्धा की पहचान संकट में होती है! आगे माता शबरी की अद्भुत भक्ति देखिए भाग 10 में!",
+                [
+                    (1, "Sky Confrontation", 12.0, True, "माता सीता को आकाश में ले जाते रावण का मार्ग अकेले वृद्ध पक्षीराज जटायु ने रोक लिया!", None, "", "Majestic colossal ancient golden Eagle King Jatayu intercepting dark celestial Pushpaka Vimana amidst dramatic thunderclouds"),
+                    (2, "Jatayu Heroic Challenge", 15.0, False, "", "पक्षीराज जटायु", "दुष्ट रावण! मेरे प्राण रहते तू जगतजननी माता सीता को लंका नहीं ले जा सकता—युद्ध कर!", "Intense heroic close-up talking head of ancient noble golden-feathered Eagle King Jatayu shouting defiantly amid swirling clouds"),
+                    (3, "Shattering the Chariot", 12.0, True, "वृद्ध जटायु ने अपनी चोंच और पंखों के प्रहार से रावण का दिव्य रथ और धनुष तोड़ डाला!", None, "", "Dramatic mid-air battle as Jatayu smashes Ravana's golden chariot and bows into sparks in sky above green mountains"),
+                    (4, "Supreme Sacrifice", 12.0, True, "रावण ने तलवार से जटायु के पंख काट दिए—फिर भी उन्होंने श्री राम के आने तक प्राण नहीं त्यागे!", None, "", "Wounded noble Eagle King descending gently into forest clearing holding onto life in pure devotion"),
+                    (5, "Rama Comforts Jatayu", 15.0, False, "", "प्रभु श्री राम", "हे तात जटायु! आपने सीता के लिए प्राण न्योछावर कर दिए—संसार युगों तक आपके बलिदान को पूजेगा!", "Tender emotional close-up talking head of tearful Shri Rama wearing Surya-vamsha Kirita Mukuta cradling wounded noble Jatayu gently in forest twilight"),
+                    (6, "Shabari Hook", 12.0, True, "जटायु के मोक्ष के बाद श्री राम किस भक्त के जूठे बेर खाने पहुँचे? जानिए भाग 10 में!", None, "", "Peaceful sunlit ancient forest ashram path by calm Pampa lake as distant devotional temple Shankh sounds")
+                ],
+                [{"speaker": "पक्षीराज जटायु", "line": "मेरे प्राण रहते तू माता सीता को लंका नहीं ले जा सकता!"}, {"speaker": "प्रभु श्री राम", "line": "संसार युगों तक आपके बलिदान को पूजेगा!"}],
+            )
+        elif "शबरी" in topic_title:
+            return cls._build_omni_episode(
+                "बरसों से गुरु मतंग के वचन पर विश्वास कर वृद्ध माता शबरी हर सुबह श्री राम के स्वागत में पथ पर फूल बिछाती थीं!",
+                "एक दिन स्वयं भगवान श्री राम और लक्ष्मण उनकी कुटिया पधारे—शबरी की आँखों से प्रेमाश्रु बह निकले!",
+                "माता शबरी चख-चख कर केवल मीठे बेर प्रभु को देती गईं, और श्री राम बड़े प्रेम से जूठे बेर खाते रहे!",
+                "प्रभु ने संदेश दिया कि ईश्वर कुल या धन नहीं, केवल निश्छल प्रेम और भक्ति के नौ रूप देखते हैं!",
+                "संपूर्ण रामायण मर्यादा और भक्ति का दिव्य संगम है—ऐसी ही गाथाओं के लिए @itihasasaga अभी सब्सक्राइब करें!",
+                [
+                    (1, "Shabari's Long Wait", 12.0, True, "वर्षों से माता शबरी हर सुबह प्रभु श्री राम के आने की प्रतीक्षा में कुटिया के रास्ते पर फूल बिछाती थीं!", None, "", "Graceful elderly forest hermit woman Mata Shabari in simple earthy cotton saree sweeping ashram path and laying fresh lotus petals at dawn"),
+                    (2, "Shri Rama Arrives", 12.0, True, "एक प्रातः उनकी प्रतीक्षा पूर्ण हुई—स्वयं प्रभु श्री राम और लक्ष्मण कुटिया के द्वार आ खड़े हुए!", None, "", "Radiant Shri Rama wearing royal Surya-vamsha Kirita Mukuta golden crown and Lakshmana stepping serenely into humble flower-lined ashram"),
+                    (3, "Shabari Welcomes Tearfully", 15.0, False, "", "माता शबरी", "हे मेरे राम! मैं तो अधम नारी हूँ—पर आज मेरी वर्षों की प्रतीक्षा सार्थक हो गई, ये मीठे बेर लीजिए!", "Emotional close-up talking head of weeping joyful elderly Mata Shabari holding woven basket of forest berries out reverently to Shri Rama"),
+                    (4, "Rama Relishes the Berries", 15.0, False, "", "प्रभु श्री राम", "माँ! तुम्हारे प्रेम से चखे इन बेरों जैसा स्वाद स्वर्ग के अमृत में भी नहीं—केवल भक्ति ही मुझे प्रिय है!", "Heartwarming close-up talking head of smiling compassionate Shri Rama eating the berries with infinite love looking deeply at Shabari"),
+                    (5, "Navadha Bhakti", 12.0, True, "प्रभु ने माता शबरी को नवधा भक्ति का परम उपदेश दिया और उन्हें परमधाम प्राप्त हुआ!", None, "", "Lakshmana bowing reverently while divine golden radiance surrounds Mata Shabari and Shri Rama in tranquil ashram"),
+                    (6, "Series Finale Outro", 12.0, True, "भगवान केवल सच्ची भक्ति के भूखे हैं! ऐसे ही दिव्य प्रसंगों के लिए @itihasasaga को अभी फॉलो करें!", None, "", "Majestic radiant Bharatvarsha temples and sacred sunbeams glowing with temple bells and resounding sacred Shankh conch")
+                ],
+                [{"speaker": "माता शबरी", "line": "मेरी वर्षों की प्रतीक्षा सार्थक हो गई प्रभु!"}, {"speaker": "प्रभु श्री राम", "line": "तुम्हारे प्रेम से चखे इन बेरों जैसा स्वाद अमृत में भी नहीं!"}],
+            )
+        elif "रंगभूमि" in topic_title or "अंगराज" in topic_title or "महारथी कर्ण" in topic_title:
+            return cls._build_omni_episode(
+                "हस्तिनापुर की भव्य रंगभूमि में जब अर्जुन ने अद्भुत धनुर्विद्या दिखाई, तभी सूर्यपुत्र महारथी कर्ण ने प्रवेश किया!",
+                "कवच-कुंडल धारण किए कर्ण ने अर्जुन की सभी कलाएँ दोहरा दीं और उन्हें द्वंद्व की खुली चुनौती दे डाली!",
+                "तब कृपाचार्य ने कुल पूछा—और कुल के अपमान पर क्रोधित दुर्योधन ने कर्ण को तुरंत अंग देश का राजा बना दिया!",
+                "एक मित्र ने मान बचाया तो कर्ण ने भी जीवनभर मित्रता निभाने का अटल वचन दे दिया!",
+                "पांडवों के विरुद्ध कौन-सा गुप्त षड्यंत्र रचा गया—जलता लाक्षागृह! जानिए भाग 5 में!",
+                [
+                    (1, "Hastinapur Arena Fanfare", 12.0, True, "हस्तिनापुर की रंगभूमि में अर्जुन के पराक्रम के बीच एक दिव्य कवच-कुंडलधारी महावीर ने प्रवेश किया!", None, "", "Colossal royal Hastinapur amphitheater packed with spectators as radiant warrior Karna in golden Kavacha armor enters gates"),
+                    (2, "Karna Challenges Arjuna", 15.0, False, "", "महारथी कर्ण", "हे अर्जुन! जो पराक्रम तुमने दिखाया वह मैं अभी दोहरा सकता हूँ—साहस हो तो मुझसे द्वंद्व युद्ध करो!", "Heroic close-up talking head of radiant golden-armored Surya-putra Karna with glowing Kundala earrings raising bow boldly toward Arjuna"),
+                    (3, "Lineage Insult", 12.0, True, "पर राजकुल न होने के कारण भीम और कृपाचार्य ने कर्ण के वंश का भरी सभा में अपमान किया!", None, "", "Sneering Bhima and stern Kripacharya confronting humiliated noble Karna in center of arena as royal court watches"),
+                    (4, "Duryodhana Crowns Karna", 15.0, False, "", "दुर्योधन", "यदि राजा से ही युद्ध होता है—तो आज अभी मैं कर्ण को अंग देश का सम्राट घोषित करता हूँ!", "Intense talking-head close-up of proud Duryodhana pouring sacred golden crown water over Karna's head proclaiming him Angaraj loudly"),
+                    (5, "Eternal Friendship", 15.0, False, "", "अंगराज कर्ण", "मित्र दुर्योधन! तुमने जो सम्मान आज मुझे दिया है, उसका ऋण मैं जीवन की अंतिम सांस तक चुकाऊँगा!", "Emotional loyal talking head of crowned Angaraj Karna gripping Duryodhana's hand with blazing gratitude under sunlit banners"),
+                    (6, "Lakshagriha Hook", 12.0, True, "आगे पांडवों को जलाने के लिए कौन-सा गुप्त लाक्षागृह रचा गया? जानिए भाग 5 में!", None, "", "Dark flickering torchlit hallway of wax-and-lac palace teasing fiery trap in ominous twilight with deep temple Shankh")
+                ],
+                [{"speaker": "महारथी कर्ण", "line": "साहस हो तो मुझसे द्वंद्व युद्ध करो अर्जुन!"}, {"speaker": "अंगराज कर्ण", "line": "मित्रता का ऋण मैं जीवन की अंतिम सांस तक चुकाऊँगा!"}],
+            )
+        elif "लाक्षागृह" in topic_title or "वारणावत" in topic_title:
+            return cls._build_omni_episode(
+                "कौरवों ने पांडवों और माता कुंती को जीवित जलाने के लिए वारणावत में घी और लाख से एक महल बनवाया!",
+                "महात्मा विदुर के गुप्त संकेत से धर्मराज युधिष्ठिर ने जान लिया कि यह सुंदर महल एक मृत्युजाल है!",
+                "पांडवों ने चुपचाप महल के नीचे एक गुप्त सुरंग खुदवाई—और अमावस की रात खुद आग लगाकर निकल भागे!",
+                "भीम ने माता कुंती और चारों भाइयों को बचाया, जबकि हस्तिनापुर ने मान लिया कि पांडव भस्म हो गए!",
+                "आगे भटकते पांडवों में किस वीर ने द्रौपदी स्वयंवर की असंभव मछली वेधी? जानिए भाग 6 में!",
+                [
+                    (1, "The Palace of Lac", 12.0, True, "दुर्योधन ने पांडवों को जीवित भस्म करने हेतु वारणावत में घी और लाख का भव्य महल बनवाया!", None, "", "Ornate glowing ancient palace built secretly with flammable golden resin and lac torches in dark Varnavata night"),
+                    (2, "Yudhishthira Discovers Trap", 15.0, False, "", "धर्मराज युधिष्ठिर", "भाइयों! विदुर काका का संकेत सच निकला—यह महल लाख का बना है, पर शत्रु को इसकी भनक न लगे!", "Tense whispering close-up talking head of calm wise Yudhishthira pointing subtly to palace walls speaking quietly to brothers inside chamber"),
+                    (3, "Secret Tunnel Dug", 12.0, True, "पांडवों ने खनक के साथ कई रातों तक महल के भीतर से गंगा तट तक गुप्त सुरंग तैयार की!", None, "", "Secret dimly lit earthen tunnel carved quietly underneath stone floor leading outward beneath dark trees"),
+                    (4, "Escape Through Flames", 15.0, False, "", "महाबली भीम", "माँ कुंती और भाइयों! अब समय आ गया है—सुरंग के रास्ते शीघ्र निकल चलिए, सारा महल भस्म होगा!", "Muscular heroic close-up talking head of mighty Bhima carrying burning torch and guiding mother Kunti & Pandavas calmly toward escape tunnel"),
+                    (5, "Mansion in Ashes", 12.0, True, "भीषण लपटों में लाक्षागृह जलकर राख हो गया, पर पांचों पांडव सुरक्षित बाहर निकल आए!", None, "", "Towering blazing palace collapsing in fiery sparks while five shadows emerge safely along misty forest river bank"),
+                    (6, "Draupadi Swayamvara Hook", 12.0, True, "जीवित बचे पांडवों ने किस स्वयंवर में घूमती मछली की आँख वेधी? जानिए भाग 6 में!", None, "", "Golden suspended rotating fish target gleaming high above boiling oil cauldron at twilight with ringing Shankh")
+                ],
+                [{"speaker": "धर्मराज युधिष्ठिर", "line": "यह महल लाख का बना है—गुप्त सुरंग तैयार करो!"}, {"speaker": "महाबली भीम", "line": "सुरंग के रास्ते शीघ्र निकल चलिए!"}],
+            )
+        elif "द्रौपदी स्वयंवर" in topic_title or "मत्स्य-वेध" in topic_title:
+            return cls._build_omni_episode(
+                "पांचाल की सभा में शर्त असंभव थी—नीचे तेल में परछाई देख ऊपर घूमती मछली की आँख में बाण भेदना!",
+                "बड़े-बड़े राजा धनुष न उठा सके और कर्ण को कुल के नाम पर द्रौपदी ने रोक दिया—सभा स्तब्ध रह गई!",
+                "तभी ब्राह्मण वेश में युवा अर्जुन आगे बढ़े, धनुष उठाया और एक ही बाण से घूमती मछली वेध दी!",
+                "जयजयकार गूंज उठी और राजकुमारी द्रौपदी ने मुस्कुराते हुए दिव्य वरमाला अर्जुन के गले में डाल दी!",
+                "आगे इंद्रप्रस्थ के राजसूय यज्ञ में शिशुपाल के सौ अपराध पूरे होने पर क्या हुआ? जानिए भाग 7 में!",
+                [
+                    (1, "Impossible Swayamvara", 12.0, True, "पांचाल सभा में शर्त थी—नीचे तेल में देख ऊपर घूमती मछली की आँख में बाण चलाना!", None, "", "Grand royal Kampilya court looking upward at spinning golden mechanical fish over cauldron of oil and massive divine bow"),
+                    (2, "Kings Fail", 12.0, True, "महारथी राजा धनुष तक न हिला सके और पूरी राजसभा में गहरा सन्नाटा छा गया!", None, "", "Dejected kings stepping back from heavy bow as King Drupada watches anxiously from royal throne"),
+                    (3, "Draupadi Challenge", 15.0, False, "", "राजकुमारी द्रौपदी", "क्या संपूर्ण आर्यावर्त में कोई ऐसा वीर नहीं जो इस लक्ष्य को भेद सके? ब्रह्मतेज ही आगे बढ़े!", "Graceful radiant close-up talking head of Princess Draupadi in crimson-gold silk holding fragrant garland speaking crisply to assembled kings"),
+                    (4, "Arjuna Vow", 15.0, False, "", "धनुर्धर अर्जुन", "प्रभु श्री कृष्ण के स्मरण के साथ आज अधर्म का अहंकार टूटेगा—यह बाण सत्य पर चलेगा!", "Focused heroic close-up talking head of humble-disguised young archer Arjuna lifting gigantic bow smoothly gazing straight down at oil reflection"),
+                    (5, "Target Pierced & Varmala", 12.0, True, "सन्नाटे को चीरते एक ही बाण ने मछली वेध दी—और द्रौपदी ने अर्जुन को वरमाला पहना दी!", None, "", "Golden arrow splitting the spinning overhead target cleanly while rose petals rain and smiling Draupadi garlands victorious Arjuna"),
+                    (6, "Shishupala Hook", 12.0, True, "आगे राजसूय यज्ञ में सौ गालियाँ देने वाले शिशुपाल का वध कैसे हुआ? जानिए भाग 7 में!", None, "", "Spinning radiant golden Sudarshana Chakra aura rising over Indraprastha assembly with thunderous temple Shankh")
+                ],
+                [{"speaker": "राजकुमारी द्रौपदी", "line": "क्या कोई वीर नहीं जो यह लक्ष्य भेद सके?"}, {"speaker": "धनुर्धर अर्जुन", "line": "यह बाण धर्म और सत्य के बल पर चलेगा!"}],
+            )
+        elif "शिशुपाल" in topic_title or "सुदर्शन" in topic_title:
+            return cls._build_omni_episode(
+                "इंद्रप्रस्थ के राजसूय यज्ञ में श्री कृष्ण का प्रथम पूजन देख चेदिराज शिशुपाल ईर्ष्या से भड़क उठा!",
+                "माता की प्रतिज्ञा के कारण भगवान कृष्ण ने उसके एक, दो नहीं—पूरे निन्यानवे अपमान मुस्कराकर सहे!",
+                "पर जैसे ही शिशुपाल ने सौवां अपशब्द कहा, भगवान श्री कृष्ण ने शांत स्वर में चेताया—'अब तेरा पाप पूर्ण हुआ!'",
+                "अंगुली पर सुदर्शन चक्र प्रकट हुआ और क्षण भर में भरी सभा के सामने शिशुपाल का वध हो गया!",
+                "इसके बाद पांडवों से छीनने को शकुनि ने कौन-सा कपटी द्यूत खेला? जानिए भाग 8 में!",
+                [
+                    (1, "Rajasuya Sabha", 12.0, True, "इंद्रप्रस्थ के राजसूय यज्ञ में श्री कृष्ण का प्रथम सम्मान देख शिशुपाल क्रोध से भर उठा!", None, "", "Splendid golden Indraprastha royal hall with kings assembled as jealous king Shishupala rises angrily pointing toward Lord Krishna"),
+                    (2, "Shishupala Insults", 15.0, False, "", "शिशुपाल", "हे ग्वाले कृष्ण! इतने बड़े राजाओं के बीच पूजा के योग्य तुम कैसे हो गए? तुम तो कायर हो!", "Aggressive close-up talking head of arrogant red-robed Shishupala shouting insults harshly across the royal assembly"),
+                    (3, "Krishna Counts to 100", 15.0, False, "", "भगवान श्री कृष्ण", "शिशुपाल! तेरी माता को दिए वचन के कारण मैंने तेरे सौ अपराध क्षमा किए—पर अब घड़ा भर चुका है!", "Radiant serene close-up talking head of dark-cloud complexioned Lord Krishna wearing Peacock Feather Mayur Pankh and yellow Pitambara glowing softly with divine warning"),
+                    (4, "Sudarshana Chakra", 12.0, True, "सौवां अपशब्द सुनते ही श्री कृष्ण के तर्जनी से तेजस्वी सुदर्शन चक्र प्रकाश बनकर छूट पड़ा!", None, "", "Incandescent spinning fiery golden Sudarshana Chakra erupting from Lord Krishna's raised index finger lighting whole hall"),
+                    (5, "Silence & Justice", 12.0, True, "एक क्षण में शिशुपाल का संहार हुआ और भरी सभा ने भगवान श्री कृष्ण का जयघोष किया!", None, "", "Divine light settling calmly as stunned kings fold hands bowing before smiling unperturbed Lord Krishna"),
+                    (6, "Shakuni Dice Hook", 12.0, True, "पर इस वैभव को छीनने को मामा शकुनि ने कौन-सा कपट रचा? जानिए भाग 8 में!", None, "", "Sinister ivory dice rolling slowly over velvet table under dark Hastinapur chandelier with deep Shankh roar")
+                ],
+                [{"speaker": "शिशुपाल", "line": "तुम इतने बड़े राजाओं के बीच पूजा के योग्य नहीं!"}, {"speaker": "भगवान श्री कृष्ण", "line": "अब तेरे सौ अपराध पूर्ण हुए शिशुपाल!"}],
+            )
+        elif "द्यूत" in topic_title or "शकुनि" in topic_title:
+            return cls._build_omni_episode(
+                "हस्तिनापुर में युद्ध नहीं, मामा शकुनि के कपटी पासों से पांडवों को बर्बाद करने का द्यूत रचा गया!",
+                "शकुनि की उंगलियों पर नाचने वाले पासों के सामने धर्मराज युधिष्ठिर एक-एक कर स्वर्ण और राज्य हारते गए!",
+                "आवेश में धर्मराज ने अपने चारों भाइयों को और फिर स्वयं को भी दांव पर लगाकर हार दिया!",
+                "सभा में सन्नाटा पसर गया—जब मनुष्य विवेक खो देता है, तो कपट धर्म पर भी हावी हो जाता है!",
+                "अंत में जब युधिष्ठिर ने द्रौपदी को दांव पर लगाया, तब कुरुसभा में क्या महापाप हुआ? जानिए भाग 9 में!",
+                [
+                    (1, "The Rigged Game", 12.0, True, "हस्तिनापुर की कुरुसभा में शकुनि के कपटी पासों के सामने युधिष्ठिर ने द्यूत क्रीड़ा स्वीकार की!", None, "", "Sumptuous shadowed Hastinapur gambling hall with bone dice resting before sly grinning Shakuni and solemn King Yudhishthira"),
+                    (2, "Shakuni Taunt", 15.0, False, "", "मामा शकुनि", "आहा भांजे दुर्योधन! धर्मराज एक बार फिर दांव हार गए—अब तो अपना पूरा राज्य ही लगा दो!", "Cunning close-up talking head of sly grinning silver-haired Shakuni rolling glowing ivory dice smoothly across golden cloth"),
+                    (3, "Brothers Staked", 12.0, True, "एक के बाद एक धन, महल और चारों महावीर पांडव भाई भी इस कपट के दांव में हार गए!", None, "", "Devastated Arjuna, Bhima, Nakula and Sahadeva removing golden crowns sitting bowed in heavy sorrow"),
+                    (4, "Yudhishthira Remorse", 15.0, False, "", "धर्मराज युधिष्ठिर", "हाय! मैंने राजधर्म के भ्रम में अपना सर्वस्व, अपने वीर भाई और स्वयं को भी दांव पर हार दिया!", "Tragic remorseful close-up talking head of head-bowed King Yudhishthira whispering in agony as Vidura begs Dhritarashtra to stop"),
+                    (5, "Silence of Elders", 12.0, True, "अंधे सम्राट धृतराष्ट्र मौन रहे और दुर्योधन का अहंकार अट्टहास कर उठा—विनाश निकट था!", None, "", "Shadowy throne of sightless Dhritarashtra and laughing Duryodhana while Pitamaah Bhishma stares downward grimly"),
+                    (6, "Chirharan Hook", 12.0, True, "पर जब कुरुसभा में द्रौपदी को बुलाया गया, तब किसने उनकी लाज बचाई? जानिए भाग 9 में!", None, "", "Dark stormy curtains billowing over Kuru court gates with dramatic thunder and booming temple Shankh")
+                ],
+                [{"speaker": "मामा शकुनि", "line": "धर्मराज एक बार फिर हार गए!"}, {"speaker": "धर्मराज युधिष्ठिर", "line": "मैंने अपना सर्वस्व दांव पर खो दिया!"}],
+            )
+        elif "चीरहरण" in topic_title or "लाज" in topic_title:
+            return cls._build_omni_episode(
+                "कुरुसभा का सबसे काला दिन—जब दुशासन ने भरी सभा में महासती द्रौपदी का वस्त्र हरण करने का दुस्साहस किया!",
+                "भीष्म, द्रोण और पांचों पांडव सिर झुकाए मौन थे—तब द्रौपदी ने संसार का सहारा छोड़ प्रभु श्री कृष्ण को पुकारा!",
+                "'हे द्वारिकानाथ! हे गोविंद! आज मेरी लाज तुम्हारे चरणों में है!'—और प्रभु ने द्वारका से ही चीर बढ़ाना आरंभ किया!",
+                "खींचते-खींचते दुशासन थककर बेहोश हो गया, पर अनंत वस्त्रों का ढेर समाप्त न हुआ!",
+                "इसी अधर्म के अंत के लिए कुरुक्षेत्र में श्री कृष्ण ने अर्जुन को कौन-सा गीता ज्ञान दिया? जानिए भाग 10 में!",
+                [
+                    (1, "Dark Hour of Kuru Sabha", 12.0, True, "कुरुसभा में जब कोई भी योद्धा न बोला, तब दुशासन ने द्रौपदी के अपमान का दुस्साहस किया!", None, "", "Tense shadowed Hastinapur assembly where elders look away helplessly as brave proud Draupadi stands encircled"),
+                    (2, "Draupadi Appeals to Elders", 15.0, False, "", "महासती द्रौपदी", "पितामह भीष्म! क्या कुरुवंश का धर्म आज मर गया? भरी सभा में एक नारी का यह कैसा न्याय है!", "Fierce emotional close-up talking head of tearful regal Draupadi questioning silent white-robed Bhishma & Drona in royal hall"),
+                    (3, "Surrender to Krishna", 15.0, False, "", "द्रौपदी की पुकार", "हे गोविंद! हे द्वारिकावासी कृष्ण! अब इस सभा में कोई मेरा नहीं—आकर मेरी लाज बचाओ!", "Hands folded skyward in pure total surrender, intense close-up talking head of weeping Draupadi shutting her eyes trusting Lord Krishna completely"),
+                    (4, "Endless Celestial Cloth", 12.0, True, "द्वारिका से प्रभु की कृपा बरसी—इतना अनंत वस्त्र प्रकट हुआ कि दुशासन थककर गिर पड़ा!", None, "", "Shimmering endless streams of radiant golden, crimson and saffron celestial silk enveloping Draupadi miraculously as stunned enemy collapses"),
+                    (5, "Oath of Justice", 12.0, True, "उसी क्षण अनीति के विनाश और महाभारत धर्मयुद्ध की अटल नींव रखी जा चुकी थी!", None, "", "Radiant glowing aura of Lord Krishna nodding solemnly in distant Dwaraka palace over golden lotus altar"),
+                    (6, "Gita Hook", 12.0, True, "आगे कुरुक्षेत्र में विषादग्रस्त अर्जुन को प्रभु ने कौन-सा विश्वरूप दिखाया? जानिए भाग 10 में!", None, "", "Sunlight breaking over Kurukshetra battle chariots and golden conch Shankh blowing majestically")
+                ],
+                [{"speaker": "महासती द्रौपदी", "line": "हे गोविंद! आकर मेरी लाज बचाओ!"}],
+            )
+        elif "गीता" in topic_title or "विश्वरूप" in topic_title:
+            return cls._build_omni_episode(
+                "कुरुक्षेत्र के महायुद्ध में अपने ही परिजनों को सामने देख महावीर अर्जुन का गांडीव हाथ से छूट गया!",
+                "मोह में डूबे अर्जुन ने युद्ध से मना किया—तब सारथी श्री कृष्ण ने अनंत काल का दिव्य गीता उपदेश दिया!",
+                "प्रभु ने अपना विराट विश्वरूप दिखाया, जिसमें समस्त ब्रह्मांड, सूर्य, चंद्रमा और काल समाहित थे!",
+                "'कर्मण्येवाधिकारस्ते—फल की चिंता छोड़, धर्म के लिए अपना कर्तव्य निभा!'—अर्जुन का सारा मोह भंग हो गया!",
+                "यही अमर श्रीमद्भगवद्गीता आज भी हर मनुष्य को कर्म और धर्म का मार्ग दिखाती है—@itihasasaga को अभी फॉलो करें!",
+                [
+                    (1, "Kurukshetra Despair", 12.0, True, "कुरुक्षेत्र में अपनों को सामने देख महावीर अर्जुन विषाद में डूब गए और गांडीव गिर पड़ा!", None, "", "Mighty chariots drawn by white steeds on dusty dawn plains of Kurukshetra where trembling Arjuna drops golden Gandiva bow"),
+                    (2, "Arjuna Sorrow", 15.0, False, "", "अर्जुन", "हे केशव! अपने ही गुरुजनों और भाइयों का वध कर प्राप्त राज्य से मुझे क्या सुख मिलेगा? मैं युद्ध नहीं करूँगा!", "Distressed emotional close-up talking head of bowed warrior Arjuna speaking earnestly upward to smiling Lord Krishna on chariot seat"),
+                    (3, "Krishna Eternal Gita", 15.0, False, "", "भगवान श्री कृष्ण", "पार्थ! आत्मा अजर-अमर है! फल की चिंता त्यागकर धर्म की रक्षा हेतु उठ और कर्म कर!", "Luminous majestic close-up talking head of Lord Krishna wearing Peacock Feather Mayur Pankh & yellow Pitambara gripping white horse reins speaking with cosmic serenity"),
+                    (4, "Vishwaroopa Revealed", 12.0, True, "तब भगवान ने अर्जुन को दिव्य चक्षु देकर सहस्र सूर्यों के तेज वाला विराट विश्वरूप दिखाया!", None, "", "Awe-inspiring cosmic celestial multi-armed radiant Vishwaroopa manifestation spanning stars, galaxies and lotus firelight above astonished Arjuna"),
+                    (5, "Arjuna Lifts Gandiva", 12.0, True, "सारा मोह नष्ट हो गया—अर्जुन ने गांडीव उठाया और सत्य की विजय का शंखनाद गूंज उठा!", None, "", "Renewed fearless Arjuna bowing tearfully and lifting radiant Gandiva bow as Lord Krishna blows sacred Panchajanya Shankh"),
+                    (6, "Series Finale Outro", 12.0, True, "श्रीमद्भगवद्गीता हर युग में जीवन का प्रकाश है! ऐसे ही सनातन इतिहास के लिए @itihasasaga अभी फॉलो करें!", None, "", "Golden rising sun across ancient Bharatvarsha with divine flute notes and resounding temple Shankh conch")
+                ],
+                [{"speaker": "अर्जुन", "line": "हे केशव! अपनों से मैं युद्ध नहीं करूँगा!"}, {"speaker": "भगवान श्री कृष्ण", "line": "पार्थ! फल की चिंता छोड़, धर्म हेतु कर्म कर!"}],
+            )
+        elif "परशुराम" in topic_title:
+            return cls._build_omni_episode(
+                "मिथिला सभा में शिवधनुष टूटते ही धरती कांप उठी—फरसा थामे क्रोधित भगवान परशुराम आ धमके!",
+                "परशुराम की गर्जना पर निर्भीक लक्ष्मण मुस्कुरा उठे, जिससे विवाद चरम पर पहुँच गया।",
+                "तब शांत प्रभु श्री राम ने हाथ जोड़कर नतमस्तक हो परशुराम जी का हृदय जीत लिया।",
+                "श्री राम ने वैष्णव धनुष चढ़ाया और परशुराम जी ने प्रभु का दिव्य स्वरूप पहचानकर प्रणाम किया!",
+                "अब जनकपुरी में किस भव्य मंगल उत्सव की तैयारी होगी? जानिए भाग 3 में!",
+                [
+                    (1, "Parashurama Entry", 12.0, True, "शिवधनुष टूटते ही धरती कांप उठी और क्रोधित भगवान परशुराम मिथिला सभा में पधारे!", None, "", "Fierce sage warrior Bhagwan Parashurama holding glowing Parashu battleaxe storming into Mithila hall"),
+                    (2, "Parashurama Fury", 12.0, False, "", "भगवान परशुराम", "किस दुष्ट ने मेरे गुरु शिवजी का महाधनुष तोड़ा है? आज वह मेरा काल बनेगा!", "Close-up talking head of furious bearded Parashurama shouting angrily in royal hall"),
+                    (3, "Lakshmana Witty Reply", 12.0, False, "", "वीर लक्ष्मण", "मुनिवर! बचपन में हमने बहुत धनुष तोड़े—इस पुराने धनुष पर इतना क्रोध क्यों?", "Calm smiling young Lakshmana talking head speaking fearlessly"),
+                    (4, "Rama Humble Intervention", 15.0, False, "", "प्रभु श्री राम", "हे मुनिश्रेष्ठ! शिवधनुष तोड़ने वाला आपका ही कोई दास होगा—कृपया लक्ष्मण को क्षमा करें!", "Serene humble Shri Rama in royal Surya-vamsha Kirita Mukuta crown speaking gently with folded hands"),
+                    (5, "Parashurama Realization", 15.0, False, "", "भगवान परशुराम", "क्षमा प्रभु! आप साक्षात नारायण हैं—मेरा संदेह आज सदा के लिए मिट गया!", "Reverent Parashurama bowing respectfully before glowing Shri Rama"),
+                    (6, "Vivah Hook", 12.0, True, "अब जनकपुरी में कौन-सा दिव्य विवाहोत्सव रचा जाएगा? जानिए भाग 3 में!", None, "", "Festive Mithila palace lamps and temple Shankh conch resonance")
+                ],
+                [{"speaker": "भगवान परशुराम", "line": "किसने शिवजी का महाधनुष तोड़ा?"}, {"speaker": "प्रभु श्री राम", "line": "वह आपका ही कोई दास होगा मुनिश्रेष्ठ!"}],
+            )
+        elif "विवाह" in topic_title and "सीता" in topic_title:
+            return cls._build_omni_episode(
+                "राजा जनक के निमंत्रण पर महाराज दशरथ भव्य बारात लेकर जनकपुरी पधारे!",
+                "पावन अग्नि के समक्ष माता सीता और प्रभु श्री राम का दिव्य पाणिग्रहण संपन्न हुआ।",
+                "मिथिला की भावुक विदाई के बाद पूरी अयोध्या दीपों से जगमगा उठी।",
+                "पर राज्याभिषेक से ठीक पहले ही महल में कौन-सा महाषड्यंत्र रचा जाने वाला था?",
+                "जानिए अगले भाग में! @itihasasaga को अभी फॉलो करें!",
+                [
+                    (1, "Barat Arrives", 12.0, True, "राजा जनक के निमंत्रण पर महाराज दशरथ भव्य बारात लेकर जनकपुरी पधारे!", None, "", "Festive royal procession reaching illuminated Mithila palace gates with trumpets"),
+                    (2, "Mandap Blessing", 12.0, True, "महर्षि वशिष्ठ और विश्वामित्र के मंत्रों से विवाह मंडप गुंजायमान हो उठा।", None, "", "Sacred Vedic wedding fire mandap glowing in golden flowers"),
+                    (3, "Sacred Vows", 15.0, False, "", "प्रभु श्री राम", "हे सीते! आज पावन अग्नि के समक्ष मैं जीवनभर साथ और मर्यादा का वचन देता हूँ।", "Talking head of serene Shri Rama in golden Surya-vamsha Kirita Mukuta crown speaking gently before sacred fire"),
+                    (4, "Sita Consent", 15.0, False, "", "माता सीता", "हे स्वामी! आपके चरणों के साथ धर्म पथ पर चलना ही मेरा परम सौभाग्य है।", "Graceful talking head of Mata Sita in crimson-gold Banarasi bridal silk smiling serenely"),
+                    (5, "Emotional Bidai", 12.0, True, "मिथिला की भावुक विदाई के बाद पूरी अयोध्या दीपों और मंगलगीतों से जगमगा उठी!", None, "", "Ayodhya illuminated with thousands of diyas welcoming Shri Rama and Mata Sita"),
+                    (6, "Exile Conspiracy Hook", 12.0, True, "पर राज्याभिषेक से पहले ही कौन-सा षड्यंत्र रचा जाने वाला था? जानिए भाग 4 में!", None, "", "Flickering lamp shadow inside palace corridor with temple Shankh resonance")
+                ],
+                [{"speaker": "प्रभु श्री राम", "line": "मैं जीवनभर मर्यादा का वचन देता हूँ।"}],
+            )
+        elif "धनुर्भंग" in topic_title or "पिनाक" in topic_title or ("धनुष" in topic_title and "टूटा" in topic_title):
             opening_hook = "सोचिए! राजा जनक की भरी सभा में जब त्रैलोक्य-विजयी महारथियों का अहंकार धूल में मिल चुका था! आठ पहियों वाले लोहे के संदूक में रखा महादेव पिनाक का वह महाधनुष जिसे पांच हजार बलशाली वीर भी नहीं हिला पाए!"
             narrative_body = "सभा में छा गया था गहरा सन्नाटा! राजा जनक विलाप कर उठे क्या यह पृथ्वी वीरों से शून्य हो गई? तभी महर्षि विश्वामित्र का सिंहनाद गूंजा—उत्तिष्ठ राम! उठो वत्स, और इस धनुष पर प्रत्यंचा चढ़ाओ!"
             climax = "आगे बढ़े मर्यादा पुरुषोत्तम प्रभु श्री राम, मुख पर वही शांत अलौकिक मुस्कान! एक ही हाथ से उस महाधनुष को पुष्प की भांति उठाया, कान तक प्रत्यंचा खींची और तड़ाक की प्रलयंकारी गर्जना के साथ धनुष बीच से टूट गया!"
@@ -95,7 +350,7 @@ class ScreenplayEngine:
                 {"scene_index": 5, "scene_name": "Dharmic Outro & Shankh", "duration_sec": 13.0, "narrator_text_hindi": conclusion, "visual_description_english": "Mount Kailash glowing in divine cosmic light with Om sound and sacred Himalayan tranquility"}
             ]
             duration = 70.0
-        elif "भीष्म" in topic_title or "शांतनु" in topic_title or "गंगा" in topic_title or "महाभारत" in topic_title:
+        elif "भीष्म" in topic_title or "शांतनु" in topic_title or "गंगा" in topic_title:
             opening_hook = "कुरुवंश का वह प्रलयंकारी दिन, जब युवराज देवव्रत ने अपने पिता राजा शांतनु के मौन विलाप और त्याग को देखकर इतिहास की सबसे कठिन प्रतिज्ञा ली!"
             narrative_body = "निषादराज सत्यवती का विवाह शांतनु से कराने को तैयार नहीं थे, क्योंकि उन्हें डर था कि देवव्रत के होते हुए सत्यवती की संतान कभी हस्तिनापुर के सिंहासन पर नहीं बैठ पाएगी!"
             climax = "तब युवराज देवव्रत आगे बढ़े और दोनों हाथ उठाकर गंगा तट पर गूंजती आवाज में बोले—'आज से मैं हस्तिनापुर के राजसिंहासन का त्याग करता हूँ और आजीवन अखंड ब्रह्मचर्य का पालन करूँगा!'"
@@ -112,7 +367,7 @@ class ScreenplayEngine:
                 {"scene_index": 5, "scene_name": "Dharmic Outro & Shankh", "duration_sec": 13.0, "narrator_text_hindi": conclusion, "visual_description_english": "Sacred conch sounding across the royal battlements of ancient Hastinapur at sunset"}
             ]
             duration = 70.0
-        else:
+        elif "घटोत्कच" in topic_title:
             opening_hook = "कुरुक्षेत्र की वह 14वीं रात, जब घटोत्कच ने अपनी माया से कौरव सेना में ऐसा भीषण हाहाकार मचाया कि दुर्योधन भय से कांप उठा!"
             narrative_body = "आकाश से अंगारों की वर्षा हो रही थी और कौरव सेना तिनके की तरह बिखर रही थी। दुर्योधन भागता हुआ कर्ण के चरणों में गिरा—'कर्ण! अपनी अमोघ शक्ति चलाओ, वर्ना आज कौरव वंश का अंत निश्चित है!'"
             climax = "कर्ण ने अर्जुन के वध के लिए इंद्रदेव से प्राप्त 'वासव शक्ति' को निकाला और घटोत्कच पर छोड़ दिया! बाण घटोत्कच के सीने में लगा, पर गिरते हुए भी उस वीर ने कौरवों की एक पूरी अक्षौहिणी सेना को कुचल दिया!"
@@ -129,6 +384,8 @@ class ScreenplayEngine:
                 {"scene_index": 5, "scene_name": "Dharmic Outro", "duration_sec": 13.0, "narrator_text_hindi": conclusion, "visual_description_english": "Sacred Shankh sounding across Kurukshetra dawn with chariot flags fluttering"}
             ]
             duration = 70.0
+        else:
+            return cls._build_omni_fallback_for_unknown(topic_title, canonical_source)
 
         full_screenplay = (
             f"[दृश्य १ - तीव्र हुक (0-13s)] {opening_hook}\n\n"
@@ -149,8 +406,72 @@ class ScreenplayEngine:
             "dialogue_excerpts": dialogue,
             "full_screenplay_devanagari": full_screenplay,
             "estimated_duration_sec": duration,
-            "scenes": scenes
+            "scenes": scenes,
         }
+
+    @classmethod
+    def _build_omni_episode(
+        cls,
+        opening_hook: str,
+        narrative_body: str,
+        climax: str,
+        resolution: str,
+        conclusion: str,
+        scene_tuples: List[tuple],
+        dialogue: List[Dict[str, str]],
+    ) -> Dict[str, Any]:
+        scenes = []
+        screenplay_parts = []
+        cursor = 0
+        for idx, name, dur, is_narr, narr, spk, dial, vis in scene_tuples:
+            scenes.append({
+                "scene_index": idx,
+                "scene_name": name,
+                "duration_sec": float(dur),
+                "render_mode": "vertex_omni_t2v",
+                "is_pure_narrator": bool(is_narr),
+                "narrator_text_hindi": narr,
+                "dialogue_speaker": spk,
+                "dialogue_hindi": dial,
+                "visual_description_english": vis,
+            })
+            spoken = narr or f"{spk}: {dial}" if spk else dial
+            screenplay_parts.append(f"[दृश्य {idx} ({cursor}-{int(cursor + dur)}s)] {spoken}")
+            cursor += int(dur)
+        return {
+            "id": f"script_{uuid.uuid4().hex[:10]}",
+            "format": "SHORT",
+            "opening_hook_hindi": opening_hook,
+            "narrative_body_hindi": narrative_body,
+            "climax_hindi": climax,
+            "resolution_hindi": resolution,
+            "conclusion_hindi": conclusion,
+            "dialogue_excerpts": dialogue,
+            "full_screenplay_devanagari": "\n\n".join(screenplay_parts),
+            "estimated_duration_sec": float(sum(s["duration_sec"] for s in scenes)),
+            "scenes": scenes,
+        }
+
+    @classmethod
+    def _build_omni_fallback_for_unknown(cls, topic_title: str, canonical_source: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+        summary = (canonical_source or {}).get("canonical_summary_hindi", "").strip()
+        epic_name = (canonical_source or {}).get("epic_name", "सनातन धर्म ग्रंथ")
+        opening_hook = f"सनातन इतिहास का अविस्मरणीय प्रसंग: {topic_title[:90]}!"
+        narrative_body = summary[:180] or f"यह दिव्य कथा {epic_name} के प्रामाणिक ग्रंथ से ली गई है!"
+        climax = "धर्म, सत्य और मर्यादा के इस संघर्ष ने संपूर्ण आर्यावर्त को नया मार्ग दिखाया!"
+        resolution = "जब-जब अधर्म बढ़ा, तब-तब सत्य और भक्ति की विजय ने तीनों लोकों को आलोकित किया!"
+        conclusion = "सनातन इतिहास के ऐसे ही प्रामाणिक प्रसंग देखने के लिए @itihasasaga को अभी फॉलो करें!"
+        return cls._build_omni_episode(
+            opening_hook, narrative_body, climax, resolution, conclusion,
+            [
+                (1, "Topic Premise", 12.0, True, opening_hook, None, "", f"Cinematic 9:16 photorealistic ancient Bharatvarsha temple palace depicting {topic_title}"),
+                (2, "Scriptural Context", 12.0, True, narrative_body, None, "", "Warm golden sunrise over ancient sacred Vedic court with glowing oil lamps"),
+                (3, "Dramatic Escalation", 12.0, True, climax, None, "", "Intense heroic tension among classical Indian warriors and sages in traditional Vedic robes"),
+                (4, "Divine Resolution", 12.0, True, resolution, None, "", "Celestial golden rays parting dark clouds over serene ancient riverbank"),
+                (5, "Outro & Subscribe", 12.0, True, conclusion, None, "", "Sacred temple bells and resonant Shankh conch over ancient Bharatvarsha"),
+            ],
+            [],
+        )
 
     @classmethod
     def generate_longform_script(cls, topic_data: Dict[str, Any], canonical_source: Dict[str, Any]) -> Dict[str, Any]:

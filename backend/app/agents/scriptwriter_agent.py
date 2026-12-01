@@ -28,22 +28,39 @@ class ScriptwriterAgent:
     MAX_DURATION_SEC = 90.0
 
     def __init__(self):
+        from pathlib import Path
         api_key = os.environ.get('GEMINI_API_KEY') or settings.GEMINI_API_KEY
-        if api_key and api_key != "mock_key":
-            self.client = genai.Client(api_key=api_key, http_options={'timeout': 35000})
-            self.model_name = 'gemini-3.8-flash'
-        else:
-            os.environ['GOOGLE_APPLICATION_CREDENTIALS'] = os.environ.get(
-                'GOOGLE_APPLICATION_CREDENTIALS',
-                str(settings.BASE_DIR / 'service-account.json')
+        sa_candidate = os.environ.get('GOOGLE_APPLICATION_CREDENTIALS') or str(settings.BASE_DIR / 'service-account.json')
+
+        # Prefer Google Cloud Vertex AI (global) first — dedicated GCP quota without Developer API 503/504 stalls
+        self.attempts = []
+        if Path(sa_candidate).exists():
+            os.environ['GOOGLE_APPLICATION_CREDENTIALS'] = sa_candidate
+            v_client = genai.Client(
+                vertexai=True,
+                project=settings.GOOGLE_CLOUD_PROJECT or 'devotional-youtube-514907',
+                location=settings.GOOGLE_CLOUD_LOCATION or 'global',
+                http_options={'timeout': 35000}
             )
+            self.attempts.append((v_client, 'gemini-3.8-flash'))
+            self.attempts.append((v_client, 'gemini-3.7-flash'))
+
+        if api_key and api_key != "mock_key":
+            api_client = genai.Client(api_key=api_key, http_options={'timeout': 35000})
+            self.attempts.append((api_client, 'gemini-3.8-flash'))
+            self.attempts.append((api_client, 'gemini-3.7-flash'))
+
+        if self.attempts:
+            self.client, self.model_name = self.attempts[0]
+        else:
             self.client = genai.Client(
                 vertexai=True,
                 project=settings.GOOGLE_CLOUD_PROJECT or 'devotional-youtube-514907',
                 location=settings.GOOGLE_CLOUD_LOCATION or 'global',
                 http_options={'timeout': 35000}
             )
-            self.model_name = 'gemini-2.5-flash'
+            self.model_name = 'gemini-3.8-flash'
+            self.attempts = [(self.client, self.model_name)]
 
     def write_screenplay(self, topic: Dict[str, Any], canonical_source: Dict[str, Any]) -> Dict[str, Any]:
         """Generates a complete 5-to-6-act Hindi Text-to-Video screenplay locked for Pure Talking Heads & Vertex T2V pacing."""
@@ -109,11 +126,12 @@ Return a STRICT JSON object with this exact structure:
         import time
         last_err = None
 
-        # Retry primary Gemini model (bounded 35s HTTP timeout) up to 2 attempts before deterministic fallback
-        for retry_idx in range(2):
+        # Try Vertex global gemini-3.8-flash / 3.7-flash first, then Developer API backups
+        attempts = getattr(self, "attempts", [(self.client, self.model_name)])
+        for client_obj, model_id in attempts:
             try:
-                response = self.client.models.generate_content(
-                    model=self.model_name,
+                response = client_obj.models.generate_content(
+                    model=model_id,
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         response_mime_type="application/json",
@@ -133,8 +151,8 @@ Return a STRICT JSON object with this exact structure:
                 return data
             except Exception as e:
                 last_err = e
-                print(f"⚠️ ScriptwriterAgent {self.model_name} attempt {retry_idx+1}/2 failed: {e}")
-                time.sleep(2 * (retry_idx + 1))
+                print(f"⚠️ ScriptwriterAgent {model_id} failed: {e}")
+                time.sleep(1.5)
 
         print(f"⚠️ ScriptwriterAgent API fallback to ScreenplayEngine: {last_err}")
         return ScreenplayEngine.generate_short_script(topic, canonical_source)

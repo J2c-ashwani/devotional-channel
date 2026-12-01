@@ -93,4 +93,20 @@ class HardRuleEnforcer:
                             f"({word_count/dur_sec:.2f} w/s > {cls.MAX_WORDS_PER_SEC_SPOKEN} w/s limit), risking clipped Vertex audio."
                         )
 
+            # 12. Topic-Script Episode Alignment Guard (prevents wrong-episode fallback like Part 1 Dhanurbhanga in Part 5 Van Gaman)
+            screenplay_full = script_data.get("full_screenplay_devanagari", "")
+            if topic_title and screenplay_full:
+                if not any(k in topic_title for k in ("धनुर्भंग", "धनुष", "पिनाक", "जनक", "परशुराम")) and (
+                    "राजा जनक की भरी सभा" in screenplay_full or "पांच हजार बलशाली वीर भी नहीं हिला पाए" in screenplay_full
+                ):
+                    return (
+                        f"Topic Alignment Failure: Generated script describes Dhanurbhanga (Part 1), "
+                        f"which does not match topic '{topic_title}'."
+                    )
+                if "घटोत्कच" not in topic_title and "घटोत्कच" in screenplay_full:
+                    return (
+                        f"Topic Alignment Failure: Generated script fell back to Ghatotkacha template "
+                        f"instead of topic '{topic_title}'."
+                    )
+
         return None

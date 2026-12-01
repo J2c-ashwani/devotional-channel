@@ -192,3 +192,38 @@ def test_autonomous_pipeline_tracks_and_youtube_smart_schedule():
     assert font is not None
 
 
+def test_no_wrong_episode_part1_fallback_and_alignment_guard():
+    """Ensure Ramayana Ep 5+ and Mahabharata Ep 3+ never fall back to Part 1 Dhanurbhanga and QC blocks mismatches."""
+    from backend.app.modules.mythology.episodic_ledger import RAMAYANA_SERIES, MAHABHARATA_SERIES
+    from backend.app.modules.mythology.source_library import SourceLibrary
+    from backend.app.modules.scriptwriting.screenplay_engine import ScreenplayEngine
+    from backend.app.modules.qc.hard_rules import HardRuleEnforcer
+
+    for ep in RAMAYANA_SERIES + MAHABHARATA_SERIES:
+        src = SourceLibrary.get_canonical_source(ep["title_hindi"])
+        script = ScreenplayEngine.generate_short_script(ep, src)
+        assert 60.0 <= script["estimated_duration_sec"] <= 90.0, f"{ep['id']} duration out of range"
+        if ep["id"] != "ramayana_ep01":
+            assert "पिनाक" not in script["full_screenplay_devanagari"], f"{ep['id']} leaked Part 1 Dhanurbhanga!"
+            assert "राजा जनक की भरी सभा" not in script["full_screenplay_devanagari"], f"{ep['id']} leaked Part 1!"
+        for sc in script["scenes"]:
+            if sc.get("render_mode") == "vertex_omni_t2v":
+                spoken = f"{sc.get('narrator_text_hindi', '')} {sc.get('dialogue_hindi', '')}".strip()
+                assert len(spoken.split()) / max(1.0, float(sc["duration_sec"])) <= 2.6, f"{ep['id']} scene too fast"
+
+    # Rule 12 explicit blocker check
+    blocker = HardRuleEnforcer.evaluate_hard_blockers(
+        fact_check_result={"hard_blocker": False},
+        copyright_result={"certified": True},
+        policy_result={"passed": True},
+        render_result={"success": True, "file_size_bytes": 500000, "duration_sec": 70.0},
+        audio_result={"success": True},
+        is_duplicate=False,
+        format_type="SHORT",
+        script_data={"full_screenplay_devanagari": "राजा जनक की भरी सभा में शिव का पिनाक धनुष टूट गया।", "scenes": []},
+        topic_title="श्री राम का वन गमन: सरयू तट पर अयोध्यावासियों का विलाप और निषादराज मिलन",
+    )
+    assert blocker is not None and "Topic Alignment Failure" in blocker
+
+
+
