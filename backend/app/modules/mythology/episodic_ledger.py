@@ -109,6 +109,141 @@ RAMAYANA_SERIES: List[Dict[str, Any]] = [
         "title_english": "Mata Shabari's Berries: Devotion Beyond Caste and Status",
         "epic_source": "Valmiki Ramayana (Aranya Kanda Sarga 74)",
         "completed": False
+    },
+    {
+        "id": "ramayana_ep11",
+        "episode_num": 11,
+        "track": "RAMAYANA",
+        "title_hindi": "श्री राम और बजरंगबली हनुमान का प्रथम मिलन: ऋष्यमूक पर्वत पर भक्ति की शुरुआत",
+        "title_english": "First Meeting of Shri Rama and Hanuman at Rishyamukha",
+        "epic_source": "Valmiki Ramayana (Kishkindha Kanda Sarga 3-4)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep12",
+        "episode_num": 12,
+        "track": "RAMAYANA",
+        "title_hindi": "किष्किंधा में सुग्रीव मैत्री और बालि वध: धर्म व मित्रता की अग्निपरीक्षा",
+        "title_english": "Alliance with Sugriva and the Fall of Vali",
+        "epic_source": "Valmiki Ramayana (Kishkindha Kanda Sarga 5-18)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep13",
+        "episode_num": 13,
+        "track": "RAMAYANA",
+        "title_hindi": "जामवंत द्वारा हनुमान को शक्ति का स्मरण: जब सोई हुई असीम ऊर्जा जाग उठी",
+        "title_english": "Jambavan Awakens Hanuman's Forgotten Cosmic Strength",
+        "epic_source": "Valmiki Ramayana (Kishkindha Kanda Sarga 66)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep14",
+        "episode_num": 14,
+        "track": "RAMAYANA",
+        "title_hindi": "हनुमान जी का महासमुद्र लंघन और सुरसा परीक्षा: बुद्धि और बल का अद्भुत संगम",
+        "title_english": "Hanuman's Leap Across the Ocean and the Test of Surasa",
+        "epic_source": "Valmiki Ramayana (Sundara Kanda Sarga 1)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep15",
+        "episode_num": 15,
+        "track": "RAMAYANA",
+        "title_hindi": "अशोक वाटिका में माता सीता और हनुमान भेंट: श्री राम की मुद्रिका का भावुक क्षण",
+        "title_english": "Hanuman Meets Mata Sita in Ashoka Vatika",
+        "epic_source": "Valmiki Ramayana (Sundara Kanda Sarga 30-36)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep16",
+        "episode_num": 16,
+        "track": "RAMAYANA",
+        "title_hindi": "लंका दहन: जब बजरंगबली ने रावण के अभिमान को अग्नि में भस्म कर दिया",
+        "title_english": "Lanka Dahan: Hanuman Sets Ravan's Golden City Ablaze",
+        "epic_source": "Valmiki Ramayana (Sundara Kanda Sarga 52-54)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep17",
+        "episode_num": 17,
+        "track": "RAMAYANA",
+        "title_hindi": "विभीषण शरणागति: जब रावण के भाई ने अधर्म त्यागकर श्री राम की शरण ली",
+        "title_english": "Vibhishana Seeks Refuge at the Feet of Shri Rama",
+        "epic_source": "Valmiki Ramayana (Yuddha Kanda Sarga 17-19)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep18",
+        "episode_num": 18,
+        "track": "RAMAYANA",
+        "title_hindi": "राम सेतु निर्माण: जब नल-नील के हाथों श्री राम नाम से समुद्र पर तैरने लगे पत्थर",
+        "title_english": "Building the Rama Setu Across the Mighty Ocean",
+        "epic_source": "Valmiki Ramayana (Yuddha Kanda Sarga 22)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep19",
+        "episode_num": 19,
+        "track": "RAMAYANA",
+        "title_hindi": "अंगद का रावण दरबार में अडिग पांव: जब पूरा लंका बल भी न हिला सका धर्म का संकल्प",
+        "title_english": "Angada's Unshakeable Foot in Ravana's Court",
+        "epic_source": "Ramcharitmanas (Lanka Kanda) & Valmiki Ramayana",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep20",
+        "episode_num": 20,
+        "track": "RAMAYANA",
+        "title_hindi": "लक्ष्मण शक्ति और संजीवनी बूटी: जब हनुमान पूरा द्रोणागिरि पर्वत उठा लाए",
+        "title_english": "Hanuman Carries the Sanjeevani Mountain for Lakshmana",
+        "epic_source": "Valmiki Ramayana (Yuddha Kanda Sarga 74)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep21",
+        "episode_num": 21,
+        "track": "RAMAYANA",
+        "title_hindi": "कुंभकर्ण का जागरण और वीरगति: अधर्म के पक्ष में लड़ने की विडंबना",
+        "title_english": "Awakening of Kumbhakarna and His Final Stand",
+        "epic_source": "Valmiki Ramayana (Yuddha Kanda Sarga 60-67)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep22",
+        "episode_num": 22,
+        "track": "RAMAYANA",
+        "title_hindi": "मेघनाद का मायावी युद्ध और लक्ष्मण द्वारा इंद्रजीत वध: सत्य की अमोघ विजय",
+        "title_english": "Lakshmana Defeats Indrajit in the Battle of Lanka",
+        "epic_source": "Valmiki Ramayana (Yuddha Kanda Sarga 89-90)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep23",
+        "episode_num": 23,
+        "track": "RAMAYANA",
+        "title_hindi": "आदित्य हृदय स्तोत्र और रावण वध: जब ब्रह्मबाण से हुआ अहंकार का अंत",
+        "title_english": "Aditya Hridayam and the Fall of Ravana",
+        "epic_source": "Valmiki Ramayana (Yuddha Kanda Sarga 105-108)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep24",
+        "episode_num": 24,
+        "track": "RAMAYANA",
+        "title_hindi": "अयोध्या में श्री राम का भव्य राज्याभिषेक और दीपावली का दिव्य आगमन",
+        "title_english": "Return to Ayodhya: Shri Rama's Coronation and Diwali",
+        "epic_source": "Valmiki Ramayana (Yuddha Kanda Sarga 128)",
+        "completed": False
+    },
+    {
+        "id": "ramayana_ep25",
+        "episode_num": 25,
+        "track": "RAMAYANA",
+        "title_hindi": "श्री राम राज्याभिषेक में हनुमान का हृदय चीरकर दर्शन: भक्ति की अमर पराकाष्ठा",
+        "title_english": "Hanuman Reveals Shri Rama and Mata Sita in His Heart",
+        "epic_source": "Ramcharitmanas (Uttara Kanda Traditional Katha)",
+        "completed": False
     }
 ]
 
@@ -202,6 +337,96 @@ MAHABHARATA_SERIES: List[Dict[str, Any]] = [
         "title_english": "The Cosmic Vision of the Gita: Lord Krishna Reveals the Vishwaroopa to Arjuna",
         "epic_source": "Mahabharata (Bhishma Parva - Bhagavad Gita Adhyaya 11)",
         "completed": False
+    },
+    {
+        "id": "mahabharata_ep11",
+        "episode_num": 11,
+        "track": "MAHABHARATA",
+        "title_hindi": "पितामह भीष्म की शरशैया और अर्जुन का गंगा-बाण: कुरुक्षेत्र का सबसे करुण क्षण",
+        "title_english": "Bhishma on the Bed of Arrows and Arjuna Pierces Earth for Water",
+        "epic_source": "Mahabharata (Bhishma Parva Adhyaya 119-121)",
+        "completed": False
+    },
+    {
+        "id": "mahabharata_ep12",
+        "episode_num": 12,
+        "track": "MAHABHARATA",
+        "title_hindi": "चक्रव्यूह में महावीर अभिमन्यु का अद्वितीय पराक्रम: सात महारथियों से अकेला युद्ध",
+        "title_english": "Heroic Abhimanyu Enters the Chakravyuha Alone",
+        "epic_source": "Mahabharata (Drona Parva Adhyaya 35-49)",
+        "completed": False
+    },
+    {
+        "id": "mahabharata_ep13",
+        "episode_num": 13,
+        "track": "MAHABHARATA",
+        "title_hindi": "अभिमन्यु वध पर अर्जुन की प्रचंड प्रतिज्ञा और श्री कृष्ण की अद्भुत लीला",
+        "title_english": "Arjuna's Vow and Krishna's Sunset Maya to Slay Jayadratha",
+        "epic_source": "Mahabharata (Drona Parva Adhyaya 73-146)",
+        "completed": False
+    },
+    {
+        "id": "mahabharata_ep14",
+        "episode_num": 14,
+        "track": "MAHABHARATA",
+        "title_hindi": "कुरुक्षेत्र की 14वीं रात्रि: जब घटोत्कच ने किया कौरव सेना में प्रलय और वासव शक्ति का त्याग",
+        "title_english": "Ghatotkacha's Supreme Sacrifice on the 14th Night",
+        "epic_source": "Mahabharata (Drona Parva Adhyaya 179-180)",
+        "completed": False
+    },
+    {
+        "id": "mahabharata_ep15",
+        "episode_num": 15,
+        "track": "MAHABHARATA",
+        "title_hindi": "अश्वत्थामा हतो नरो वा कुंजरो वा: गुरु द्रोणाचार्य के पतन का धर्मसंकट",
+        "title_english": "The Fall of Dronacharya: The Turning Point of Dharma",
+        "epic_source": "Mahabharata (Drona Parva Adhyaya 190)",
+        "completed": False
+    },
+    {
+        "id": "mahabharata_ep16",
+        "episode_num": 16,
+        "track": "MAHABHARATA",
+        "title_hindi": "महारथी कर्ण और अर्जुन का महासंग्राम: जब धरती ने निगल लिया कर्ण के रथ का पहिया",
+        "title_english": "The Final Duel of Karna and Arjuna at Kurukshetra",
+        "epic_source": "Mahabharata (Karna Parva Adhyaya 90-91)",
+        "completed": False
+    },
+    {
+        "id": "mahabharata_ep17",
+        "episode_num": 17,
+        "track": "MAHABHARATA",
+        "title_hindi": "भीम और दुर्योधन का निर्णायक गदा युद्ध: जंघा पर प्रहार और अधर्म का अंत",
+        "title_english": "Final Mace Duel Between Bhima and Duryodhana",
+        "epic_source": "Mahabharata (Shalya Parva Adhyaya 57-61)",
+        "completed": False
+    },
+    {
+        "id": "mahabharata_ep18",
+        "episode_num": 18,
+        "track": "MAHABHARATA",
+        "title_hindi": "अश्वत्थामा का ब्रह्मास्त्र और गर्भ में परीक्षित की श्री कृष्ण द्वारा रक्षा",
+        "title_english": "Ashwatthama's Brahmastra and Krishna Saving Parikshit",
+        "epic_source": "Mahabharata (Sauptika Parva Adhyaya 13-16)",
+        "completed": False
+    },
+    {
+        "id": "mahabharata_ep19",
+        "episode_num": 19,
+        "track": "MAHABHARATA",
+        "title_hindi": "विदुर नीति और धृतराष्ट्र का वैराग्य: सत्ता से ऊपर आत्मज्ञान की शिक्षा",
+        "title_english": "Vidura Niti: Eternal Wisdom Before the War",
+        "epic_source": "Mahabharata (Udyoga Parva Adhyaya 33-40)",
+        "completed": False
+    },
+    {
+        "id": "mahabharata_ep20",
+        "episode_num": 20,
+        "track": "MAHABHARATA",
+        "title_hindi": "शांति पर्व में पितामह भीष्म द्वारा युधिष्ठिर को राजधर्म व मोक्षधर्म का अंतिम उपदेश",
+        "title_english": "Bhishma's Final Discourse on Rajdharma in Shanti Parva",
+        "epic_source": "Mahabharata (Shanti Parva Adhyaya 56)",
+        "completed": False
     }
 ]
 
@@ -289,17 +514,11 @@ class EpisodicLedger:
                     "track": ep["track"],
                     "episode_num": ep["episode_num"]
                 }
-        # Fallback if series completes
-        first = series[0]
-        return {
-            "id": f"{first['id']}_loop",
-            "title_hindi": first["title_hindi"],
-            "title_english": first["title_english"],
-            "epic_source": first["epic_source"],
-            "format_type": "SHORT",
-            "track": first["track"],
-            "episode_num": 1
-        }
+        # Fail-closed guard: never silently loop back to Part 1 and re-post an already published episode!
+        raise RuntimeError(
+            f"All catalogued episodes in track '{track}' are already marked completed; "
+            "refusing to silently loop back to Episode 1. Add more episodes to EpisodicLedger."
+        )
 
     @classmethod
     def is_completed(cls, topic_id: str) -> bool:

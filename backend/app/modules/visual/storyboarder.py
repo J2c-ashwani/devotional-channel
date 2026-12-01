@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from backend.app.config import settings
 from backend.app.modules.visual.providers.gemini_imagen import GeminiImagenProvider
 from backend.app.modules.visual.providers.mock_provider import MockVisualProvider
@@ -95,24 +95,32 @@ class HybridVisualPipeline:
     async def render_all_omni_t2v_scenes(
         self,
         storyboard_spec: Dict[str, Any],
-        job_id: str
+        job_id: str,
+        only_indices: Optional[List[int]] = None,
+        existing_assets: Optional[List[Dict[str, Any]]] = None,
     ) -> List[Dict[str, Any]]:
         """
         Locked Pure Google Vertex Text-to-Video Path (1080x1920, native multi-character audio+video).
         Strictly enforces Talking Heads for dialogue scenes and Kathavachak Narration for non-dialogue scenes,
         using bounded concurrency (max 3 workers) with 2s breathing/ambience tails to prevent audio clipping.
+        Supports targeted single-scene regeneration via `only_indices` + `existing_assets`.
         """
         import asyncio
         import json
         import subprocess
 
         scenes = storyboard_spec.get("scenes", [])
+        target_set = {int(i) for i in only_indices} if only_indices else None
+        existing_by_idx = {int(a["scene_index"]): a for a in (existing_assets or [])}
         base_dir = settings.STORAGE_DIR / "visuals" / "scenes" / job_id
         base_dir.mkdir(parents=True, exist_ok=True)
         sem = asyncio.Semaphore(3)
 
         async def _render_one(s: Dict[str, Any]) -> Dict[str, Any]:
-            idx = s.get("scene_index", 1)
+            idx = int(s.get("scene_index", 1))
+            if target_set is not None and idx not in target_set and idx in existing_by_idx:
+                return existing_by_idx[idx]
+
             dur = int(min(15, max(12, round(float(s.get("duration_sec", 12.0))))))
             speak_end = max(8.0, float(dur) - 2.0)
             speaker = s.get("speaker") or s.get("dialogue_speaker")
@@ -122,6 +130,12 @@ class HybridVisualPipeline:
                 narrator = narrator[: -len(dialogue)].strip()
 
             visual_prompt = s.get("visual_prompt", "Cinematic 9:16 vertical photorealistic 8k ancient Indian epic film scene.")
+            if target_set is not None and idx in target_set:
+                visual_prompt += (
+                    " CRITICAL QUALITY RETRY: Strict scriptural iconography (zero peacock feather on Shri Rama), "
+                    "natural warm skin tones, crystal clear spoken Hindi without trailing noise or garbled syllables."
+                )
+
             if speaker and dialogue:
                 audio_dir = (
                     f"[0-{dur}s] Medium close-up talking-head of {speaker} speaking directly on camera in clear, natural expressive Hindi voice "
@@ -142,6 +156,8 @@ class HybridVisualPipeline:
             )
 
             video_path = base_dir / f"omni_scene_{idx:02d}.mp4"
+            if target_set is not None and idx in target_set and video_path.exists():
+                video_path.unlink(missing_ok=True)
             thumb_frame = base_dir / f"scene_{idx:02d}_frame.jpg"
 
             async with sem:
@@ -150,7 +166,7 @@ class HybridVisualPipeline:
                     output_video_path=video_path,
                     duration_sec=dur,
                     aspect_ratio=s.get("aspect_ratio", "9:16"),
-                    gcs_prefix=f"autonomous_jobs/{job_id}"
+                    gcs_prefix=f"autonomous_jobs/{job_id}_retry" if target_set else f"autonomous_jobs/{job_id}"
                 )
 
             subprocess.run(

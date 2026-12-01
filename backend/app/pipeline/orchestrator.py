@@ -25,6 +25,7 @@ from backend.app.modules.seo.metadata_gen import MetadataGenerator
 from backend.app.modules.compliance.copyright_ledger import CopyrightLedger
 from backend.app.modules.compliance.policy_checker import PolicyComplianceChecker
 from backend.app.modules.qc.qc_engine import QualityControlEngine
+from backend.app.modules.qc.multimodal_qa import PostRenderMultimodalQA
 from backend.app.modules.youtube.uploader import YouTubeUploader
 from backend.app.modules.cost.tracker import CostTracker
 from backend.app.modules.cost.budget_guard import BudgetGuard
@@ -132,7 +133,7 @@ class ProductionPipelineOrchestrator:
         AutonomousRecoveryEngine.save_checkpoint(job_id, "01_RESEARCH", topic)
 
         # Step 2: Canonical Mythology Source Lookup (Module B)
-        canonical_source = SourceLibrary.get_canonical_source(topic["title_hindi"])
+        canonical_source = SourceLibrary.get_canonical_source(topic["title_hindi"], track=effective_track)
 
         # Step 3: Screenplay Generation via Dedicated Scriptwriter Agent (Enforcing 60-90s, 5-6 Acts)
         if format_type == "SHORT":
@@ -220,6 +221,7 @@ class ProductionPipelineOrchestrator:
         duration_gate_error = None
         voice_files = []
 
+        multimodal_qa_res: Optional[Dict[str, Any]] = None
         if use_vertex_omni:
             scene_assets = await self.visual_gen.render_all_omni_t2v_scenes(storyboard, job_id)
             total_audio_duration = round(sum(float(s.get("duration_sec", 12.0)) for s in scene_assets), 2)
@@ -234,10 +236,39 @@ class ProductionPipelineOrchestrator:
             render_res = VideoRenderingPipeline.render_omni_t2v_master(
                 scene_assets=scene_assets,
                 job_id=job_id,
-                track=topic.get("track", "RAMAYANA"),
+                track=effective_track,
                 episode_num=int(topic.get("episode_num", 1))
             )
-            timeline.append({"stage": "VIDEO_RENDERED", "video_path": render_res["video_path"]})
+            # Pre-publish Multimodal QA & 1x Auto-Heal on failing scenes before ANY upload
+            multimodal_qa_res = PostRenderMultimodalQA.inspect_rendered_video(
+                video_path=Path(render_res["video_path"]),
+                topic=topic,
+                num_scenes=len(scene_assets),
+            )
+            if not multimodal_qa_res.get("passed") and multimodal_qa_res.get("failed_scenes"):
+                print(f"🔁 Multimodal QA flagged scenes {multimodal_qa_res['failed_scenes']} ({multimodal_qa_res.get('reason')}); regenerating once...")
+                scene_assets = await self.visual_gen.render_all_omni_t2v_scenes(
+                    storyboard, job_id,
+                    only_indices=multimodal_qa_res["failed_scenes"],
+                    existing_assets=scene_assets,
+                )
+                render_res = VideoRenderingPipeline.render_omni_t2v_master(
+                    scene_assets=scene_assets,
+                    job_id=job_id,
+                    track=effective_track,
+                    episode_num=int(topic.get("episode_num", 1))
+                )
+                multimodal_qa_res = PostRenderMultimodalQA.inspect_rendered_video(
+                    video_path=Path(render_res["video_path"]),
+                    topic=topic,
+                    qa_dir=Path(render_res["video_path"]).parent / "qa_audit_retry",
+                    num_scenes=len(scene_assets),
+                )
+            timeline.append({
+                "stage": "VIDEO_RENDERED",
+                "video_path": render_res["video_path"],
+                "multimodal_qa": multimodal_qa_res,
+            })
             AutonomousRecoveryEngine.save_checkpoint(job_id, "07_RENDER", render_res)
         else:
             # Standard Hybrid/TTS path (also used for fast CI unit tests & Longform)
@@ -360,6 +391,11 @@ class ProductionPipelineOrchestrator:
             qc_report["hard_blocker_triggered"] = True
             qc_report["hard_blocker_reason"] = duration_gate_error
             qc_report["status"] = "QUARANTINED"
+        if multimodal_qa_res is not None and not multimodal_qa_res.get("passed", False):
+            qc_report["is_passed"] = False
+            qc_report["hard_blocker_triggered"] = True
+            qc_report["hard_blocker_reason"] = f"Multimodal QA Failure: {multimodal_qa_res.get('reason')}"
+            qc_report["status"] = "QUARANTINED"
 
         timeline.append({"stage": "QUALITY_CONTROL", "overall_score": qc_report["overall_score"], "passed": qc_report["is_passed"]})
         AutonomousRecoveryEngine.save_checkpoint(job_id, "08_QC", qc_report)
@@ -460,34 +496,54 @@ class ProductionPipelineOrchestrator:
         updated_spend = CostTracker.record_job_cost(job_id, format_type, cost_report, status=final_status)
         cost_report["monthly_spend_after_job_usd"] = updated_spend
 
-        # Step 17: Multi-Platform Distribution: Instagram Reels & Facebook Page
-        meta_results = {}
+        # Step 17: Multi-Platform Distribution: Instagram Reels & Facebook Page (with independent error capture)
+        meta_results: Dict[str, Any] = {}
         if not simulate_upload and self.meta_uploader:
+            caption = f"{metadata['title_hindi']}\n\n{metadata['description_hindi']}"
+            video_file = Path(render_res["video_path"])
             try:
-                caption = f"{metadata['title_hindi']}\n\n{metadata['description_hindi']}"
-                video_file = Path(render_res["video_path"])
-                ig_id = self.meta_uploader.publish_instagram_reel(video_file, caption)
-                fb_id = self.meta_uploader.publish_facebook_reel(video_file, caption)
-                meta_results = {"instagram_media_id": ig_id, "facebook_video_id": fb_id}
-                timeline.append({"stage": "META_PUBLISHED", "results": meta_results})
+                meta_results["instagram_media_id"] = self.meta_uploader.publish_instagram_reel(video_file, caption)
             except Exception as e:
-                print("Meta multi-platform upload notice:", e)
-                meta_results = {"error": str(e)}
+                print("⚠️ Instagram multi-platform upload failure:", e)
+                meta_results["instagram_error"] = str(e)
+            try:
+                meta_results["facebook_video_id"] = self.meta_uploader.publish_facebook_reel(video_file, caption)
+            except Exception as e:
+                print("⚠️ Facebook multi-platform upload failure:", e)
+                meta_results["facebook_error"] = str(e)
+            timeline.append({"stage": "META_PUBLISHED", "results": meta_results})
 
-        # Step 18: Social Media Manager Multi-Platform Audit & Ledger Certification
+        # Step 18: Social Media Manager Multi-Platform Audit & Atomic Ledger Certification
         sm_audit = self.social_media_manager.verify_publication_status(
             episode_id=topic.get("id", job_id),
             youtube_res=upload_res,
             meta_res=meta_results
         )
-        if not simulate_upload and sm_audit.get("certified_published"):
-            EpisodicLedger.mark_completed(topic.get("id", job_id))
-            EpisodicLedger.mark_slot_published(effective_track, topic.get("id", job_id))
         timeline.append({"stage": "SOCIAL_MEDIA_MANAGER_AUDIT", "report": sm_audit})
 
-        # Mark episode completed in chronological ledger
-        if not simulate_upload and upload_res.get("success"):
-            EpisodicLedger.mark_completed(topic["id"])
+        if not simulate_upload:
+            if not sm_audit.get("certified_published"):
+                return {
+                    "success": False,
+                    "job_id": job_id,
+                    "status": "PARTIAL_UPLOAD_FAILED",
+                    "format": format_type,
+                    "topic_title_hindi": topic["title_hindi"],
+                    "video_path": render_res["video_path"],
+                    "qc_score": qc_report["overall_score"],
+                    "youtube": upload_res,
+                    "meta": meta_results,
+                    "sm_audit": sm_audit,
+                    "cost": cost_report,
+                    "timeline": timeline,
+                    "elapsed_seconds": round(elapsed_sec, 2),
+                    "error": (
+                        "Atomic 3-platform publication incomplete: YouTube/Instagram/Facebook all required before marking episode completed "
+                        f"(IG={meta_results.get('instagram_media_id')}, FB={meta_results.get('facebook_video_id')})."
+                    ),
+                }
+            EpisodicLedger.mark_completed(topic.get("id", job_id))
+            EpisodicLedger.mark_slot_published(effective_track, topic.get("id", job_id))
 
         return {
             "success": True,

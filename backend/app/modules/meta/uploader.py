@@ -54,71 +54,94 @@ class MetaReelUploader:
         print("✅ Generated high-speed Signed URL for Meta ingestion!")
         return signed_url
 
-    def publish_instagram_reel(self, video_path: Path, caption: str) -> str:
-        """Publishes a Reel to Instagram via official Instagram Graph API"""
-        print(f"\n📸 Publishing to Instagram (@itihasasaga)...")
-        video_url = self.upload_to_gcs_and_get_url(video_path)
+    def publish_instagram_reel(self, video_path: Path, caption: str, max_retries: int = 3) -> str:
+        """Publishes a Reel to Instagram via official Instagram Graph API with retry on transient errors."""
+        last_err = None
+        for attempt_num in range(1, max_retries + 1):
+            try:
+                print(f"\n📸 Publishing to Instagram (@itihasasaga) [attempt {attempt_num}/{max_retries}]...")
+                video_url = self.upload_to_gcs_and_get_url(video_path)
 
-        # 1. Create Media Container
-        create_url = f"https://graph.facebook.com/v19.0/{self.ig_account_id}/media"
-        params = urllib.parse.urlencode({
-            "media_type": "REELS",
-            "video_url": video_url,
-            "caption": caption,
-            "share_to_feed": "true",
-            "access_token": self.access_token
-        }).encode("utf-8")
+                create_url = f"https://graph.facebook.com/v19.0/{self.ig_account_id}/media"
+                params = urllib.parse.urlencode({
+                    "media_type": "REELS",
+                    "video_url": video_url,
+                    "caption": caption,
+                    "share_to_feed": "true",
+                    "access_token": self.access_token
+                }).encode("utf-8")
 
-        req = urllib.request.Request(create_url, data=params, method="POST")
-        with urllib.request.urlopen(req) as resp:
-            data = json.loads(resp.read().decode())
-            creation_id = data.get("id")
-            print(f"Container created with ID: {creation_id}")
+                req = urllib.request.Request(create_url, data=params, method="POST")
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    data = json.loads(resp.read().decode())
+                    creation_id = data.get("id")
+                    print(f"Container created with ID: {creation_id}")
 
-        # 2. Wait for Meta to download and process the video container
-        print("⏳ Waiting for Instagram to process video...")
-        for attempt in range(24):  # up to 2 minutes
-            time.sleep(5)
-            status_url = f"https://graph.facebook.com/v19.0/{creation_id}?fields=status_code&access_token={self.access_token}"
-            with urllib.request.urlopen(status_url) as resp:
-                status_data = json.loads(resp.read().decode())
-                code = status_data.get("status_code")
-                print(f"Status: {code} ({attempt*5}s)")
-                if code == "FINISHED":
-                    break
-                elif code == "ERROR":
-                    raise RuntimeError(f"Instagram video processing failed: {status_data}")
+                print("⏳ Waiting for Instagram to process video...")
+                code = None
+                status_data = {}
+                for poll_i in range(36):  # up to 3 minutes
+                    time.sleep(5)
+                    status_url = f"https://graph.facebook.com/v19.0/{creation_id}?fields=status_code&access_token={self.access_token}"
+                    with urllib.request.urlopen(status_url, timeout=30) as resp:
+                        status_data = json.loads(resp.read().decode())
+                        code = status_data.get("status_code")
+                        print(f"Status: {code} ({poll_i*5}s)")
+                        if code == "FINISHED":
+                            break
+                        elif code == "ERROR":
+                            raise RuntimeError(f"Instagram video processing failed: {status_data}")
+                if code != "FINISHED":
+                    raise RuntimeError(f"Instagram processing timed out (last status={code}): {status_data}")
 
-        # 3. Publish the container
-        publish_url = f"https://graph.facebook.com/v19.0/{self.ig_account_id}/media_publish"
-        pub_params = urllib.parse.urlencode({
-            "creation_id": creation_id,
-            "access_token": self.access_token
-        }).encode("utf-8")
+                publish_url = f"https://graph.facebook.com/v19.0/{self.ig_account_id}/media_publish"
+                pub_params = urllib.parse.urlencode({
+                    "creation_id": creation_id,
+                    "access_token": self.access_token
+                }).encode("utf-8")
 
-        pub_req = urllib.request.Request(publish_url, data=pub_params, method="POST")
-        with urllib.request.urlopen(pub_req) as resp:
-            pub_data = json.loads(resp.read().decode())
-            media_id = pub_data.get("id")
-            print(f"🎉 SUCCESS! Instagram Reel Published! Media ID: {media_id}")
-            return media_id
+                pub_req = urllib.request.Request(publish_url, data=pub_params, method="POST")
+                with urllib.request.urlopen(pub_req, timeout=60) as resp:
+                    pub_data = json.loads(resp.read().decode())
+                    media_id = pub_data.get("id")
+                    if not media_id:
+                        raise RuntimeError(f"Instagram media_publish returned no id: {pub_data}")
+                    print(f"🎉 SUCCESS! Instagram Reel Published! Media ID: {media_id}")
+                    return media_id
+            except Exception as e:
+                last_err = e
+                print(f"⚠️ Instagram upload attempt {attempt_num}/{max_retries} failed: {e}")
+                if attempt_num < max_retries:
+                    time.sleep(attempt_num * 10)
+        raise RuntimeError(f"Instagram publish failed after {max_retries} attempts: {last_err}")
 
-    def publish_facebook_reel(self, video_path: Path, caption: str) -> str:
-        """Publishes a Reel / Video to Facebook Page via Graph API"""
-        print(f"\n📘 Publishing to Facebook Page (Itihasa Saga)...")
-        video_url = self.upload_to_gcs_and_get_url(video_path)
+    def publish_facebook_reel(self, video_path: Path, caption: str, max_retries: int = 3) -> str:
+        """Publishes a Reel / Video to Facebook Page via Graph API with retry on transient errors."""
+        last_err = None
+        for attempt_num in range(1, max_retries + 1):
+            try:
+                print(f"\n📘 Publishing to Facebook Page (Itihasa Saga) [attempt {attempt_num}/{max_retries}]...")
+                video_url = self.upload_to_gcs_and_get_url(video_path)
 
-        url = f"https://graph.facebook.com/v19.0/{self.fb_page_id}/videos"
-        params = urllib.parse.urlencode({
-            "file_url": video_url,
-            "description": caption,
-            "title": caption.split("\n")[0][:100],
-            "access_token": self.access_token
-        }).encode("utf-8")
+                url = f"https://graph.facebook.com/v19.0/{self.fb_page_id}/videos"
+                params = urllib.parse.urlencode({
+                    "file_url": video_url,
+                    "description": caption,
+                    "title": caption.split("\n")[0][:100],
+                    "access_token": self.access_token
+                }).encode("utf-8")
 
-        req = urllib.request.Request(url, data=params, method="POST")
-        with urllib.request.urlopen(req) as resp:
-            data = json.loads(resp.read().decode())
-            vid_id = data.get("id")
-            print(f"🎉 SUCCESS! Facebook Video Published! Video ID: {vid_id}")
-            return vid_id
+                req = urllib.request.Request(url, data=params, method="POST")
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    data = json.loads(resp.read().decode())
+                    vid_id = data.get("id")
+                    if not vid_id:
+                        raise RuntimeError(f"Facebook videos API returned no id: {data}")
+                    print(f"🎉 SUCCESS! Facebook Video Published! Video ID: {vid_id}")
+                    return vid_id
+            except Exception as e:
+                last_err = e
+                print(f"⚠️ Facebook upload attempt {attempt_num}/{max_retries} failed: {e}")
+                if attempt_num < max_retries:
+                    time.sleep(attempt_num * 10)
+        raise RuntimeError(f"Facebook publish failed after {max_retries} attempts: {last_err}")

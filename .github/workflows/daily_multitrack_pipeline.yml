@@ -2,10 +2,12 @@ name: Itihasa Saga Daily Autonomous Pipeline
 
 on:
   schedule:
-    # 🌅 Morning Slot (Ramayana): Runs at 00:45 UTC = 6:15 AM IST (Publishes for 7:00 AM IST)
+    # 🌅 Morning Slot (Ramayana): Primary 00:45 UTC (6:15 AM IST) + Automatic Catch-up 03:30 UTC (9:00 AM IST)
     - cron: '45 0 * * *'
-    # ⚔️ Evening Slot (Mahabharata): Runs at 12:15 UTC = 5:45 PM IST (Publishes for 6:30 PM IST)
+    - cron: '30 3 * * *'
+    # ⚔️ Evening Slot (Mahabharata): Primary 12:15 UTC (5:45 PM IST) + Automatic Catch-up 14:30 UTC (8:00 PM IST)
     - cron: '15 12 * * *'
+    - cron: '30 14 * * *'
   workflow_dispatch:
     inputs:
       track:
@@ -100,6 +102,6 @@ jobs:
           git add storage/episodic_progress.json storage/published_scripts_ledger.json storage/cost_ledger.json 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "chore(pipeline): update episodic progress and publication ledgers [skip ci]"
-            git pull --rebase origin main || true
+            git pull --rebase --autostash origin main || true
             git push origin main || echo "Git push skipped or failed (state synced safely in GCS)"
           fi

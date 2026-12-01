@@ -454,14 +454,18 @@ class ScreenplayEngine:
 
     @classmethod
     def _build_omni_fallback_for_unknown(cls, topic_title: str, canonical_source: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+        def _cap_words(text: str, max_words: int = 20) -> str:
+            words = (text or "").strip().split()
+            return " ".join(words[:max_words])
+
         summary = (canonical_source or {}).get("canonical_summary_hindi", "").strip()
         epic_name = (canonical_source or {}).get("epic_name", "सनातन धर्म ग्रंथ")
-        opening_hook = f"सनातन इतिहास का अविस्मरणीय प्रसंग: {topic_title[:90]}!"
-        narrative_body = summary[:180] or f"यह दिव्य कथा {epic_name} के प्रामाणिक ग्रंथ से ली गई है!"
+        opening_hook = _cap_words(f"सनातन इतिहास का अविस्मरणीय प्रसंग: {topic_title}", 18)
+        narrative_body = _cap_words(summary or f"यह दिव्य कथा {epic_name} के प्रामाणिक ग्रंथ से ली गई है!", 20)
         climax = "धर्म, सत्य और मर्यादा के इस संघर्ष ने संपूर्ण आर्यावर्त को नया मार्ग दिखाया!"
         resolution = "जब-जब अधर्म बढ़ा, तब-तब सत्य और भक्ति की विजय ने तीनों लोकों को आलोकित किया!"
         conclusion = "सनातन इतिहास के ऐसे ही प्रामाणिक प्रसंग देखने के लिए @itihasasaga को अभी फॉलो करें!"
-        return cls._build_omni_episode(
+        ep = cls._build_omni_episode(
             opening_hook, narrative_body, climax, resolution, conclusion,
             [
                 (1, "Topic Premise", 12.0, True, opening_hook, None, "", f"Cinematic 9:16 photorealistic ancient Bharatvarsha temple palace depicting {topic_title}"),
@@ -472,6 +476,8 @@ class ScreenplayEngine:
             ],
             [],
         )
+        ep["is_generic_fallback"] = True
+        return ep
 
     @classmethod
     def generate_longform_script(cls, topic_data: Dict[str, Any], canonical_source: Dict[str, Any]) -> Dict[str, Any]:

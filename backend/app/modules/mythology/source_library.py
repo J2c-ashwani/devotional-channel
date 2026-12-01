@@ -195,22 +195,26 @@ CANONICAL_SCRIPTURAL_SOURCES: Dict[str, Dict[str, Any]] = {
 
 class SourceLibrary:
     @staticmethod
-    def get_canonical_source(topic_slug: str) -> Optional[Dict[str, Any]]:
-        slug = topic_slug.lower()
+    def get_canonical_source(topic_slug: str, track: str = "") -> Optional[Dict[str, Any]]:
+        slug = (topic_slug or "").lower()
+        track_up = (track or "").upper()
         if "प्रतिज्ञा" in slug or "सत्यवती" in slug or "निषादराज" in slug or "देवव्रत" in slug or "शांतनु" in slug:
+            if "निषादराज" in slug and ("राम" in slug or "वन गमन" in slug or track_up == "RAMAYANA"):
+                return CANONICAL_SCRIPTURAL_SOURCES.get("ramayana_ayodhya_aranya_canon")
             return CANONICAL_SCRIPTURAL_SOURCES.get("mahabharata_bhishma_pratigya")
         elif "भीष्म" in slug or "शांति" in slug or "युधिष्ठिर" in slug or "bhishma" in slug:
             return CANONICAL_SCRIPTURAL_SOURCES.get("bhishma_shanti_parva")
-        elif "एकलव्य" in slug or "द्रोण" in slug or "लाक्षागृह" in slug or "द्रौपदी" in slug or "शकुनि" in slug or "शिशुपाल" in slug or "महाभारत" in slug or "अर्जुन" in slug or "पांडव" in slug:
-            return CANONICAL_SCRIPTURAL_SOURCES.get("mahabharata_adi_sabha_canon")
-        elif "मंथरा" in slug or "कैकेयी" in slug or "केवट" in slug or "वन गमन" in slug or "शूर्पणखा" in slug or "जटायु" in slug or "शबरी" in slug or "सीता हरण" in slug:
+        elif any(k in slug for k in ("मंथरा", "कैकेयी", "केवट", "वन गमन", "शूर्पणखा", "जटायु", "शबरी", "सीता हरण", "हनुमान", "सुग्रीव", "बालि", "जामवंत", "समुद्र", "वाटिका", "लंका", "विभीषण", "सेतु", "अंगद", "संजीवनी", "लक्ष्मण", "कुंभकर्ण", "मेघनाद", "रावण", "राज्याभिषेक")):
             return CANONICAL_SCRIPTURAL_SOURCES.get("ramayana_ayodhya_aranya_canon")
-        elif "राम" in slug or "जनक" in slug or "धनुष" in slug or "ramayana" in slug or "mithila" in slug:
+        elif any(k in slug for k in ("एकलव्य", "द्रोण", "लाक्षागृह", "द्रौपदी", "शकुनि", "शिशुपाल", "महाभारत", "अर्जुन", "पांडव", "अभिमन्यु", "चक्रव्यूह", "गीता", "कर्ण", "द्यूत", "चीरहरण", "अश्वत्थामा", "दुर्योधन", "विदुर")) or track_up == "MAHABHARATA":
+            if "घटोत्कच" in slug:
+                return CANONICAL_SCRIPTURAL_SOURCES.get("ghatotkacha_sacrifice")
+            return CANONICAL_SCRIPTURAL_SOURCES.get("mahabharata_adi_sabha_canon")
+        elif "धनुर्भंग" in slug or "पिनाक" in slug or "जनक" in slug or "mithila" in slug:
             return CANONICAL_SCRIPTURAL_SOURCES.get("ramayana_dhanurbhanga_pilot")
+        elif "राम" in slug or "ramayana" in slug or track_up == "RAMAYANA":
+            return CANONICAL_SCRIPTURAL_SOURCES.get("ramayana_ayodhya_aranya_canon")
         elif "शिव" in slug or "नीलकंठ" in slug:
             return CANONICAL_SCRIPTURAL_SOURCES.get("shiva_neelkanth")
-        elif "घटोत्कच" in slug or "कर्ण" in slug:
-            return CANONICAL_SCRIPTURAL_SOURCES.get("ghatotkacha_sacrifice")
-        
-        # Default to Ramayana Pilot
-        return CANONICAL_SCRIPTURAL_SOURCES.get("ramayana_dhanurbhanga_pilot")
+
+        return CANONICAL_SCRIPTURAL_SOURCES.get("ramayana_ayodhya_aranya_canon")
