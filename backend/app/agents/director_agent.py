@@ -150,17 +150,24 @@ class ProductionDirectorAgent:
 
     @classmethod
     def create_header_badge(cls, track: str, episode_num: int, output_path: Path):
-        """Generates standard top-centered gold header badge."""
-        title_text = f"रामायण • भाग {episode_num}" if "RAMAYANA" in track.upper() else f"महाभारत • भाग {episode_num}"
+        """Generates standard top-centered gold header badge without missing-glyph bullet boxes."""
+        left_text = "रामायण" if "RAMAYANA" in track.upper() else "महाभारत"
+        right_text = f"भाग {episode_num}"
         img = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
         draw = ImageDraw.Draw(img)
         font = cls.get_hindi_font(44)
 
-        bbox = draw.textbbox((0, 0), title_text, font=font)
-        text_w = bbox[2] - bbox[0]
-        text_h = bbox[3] - bbox[1]
+        b_left = draw.textbbox((0, 0), left_text, font=font)
+        b_right = draw.textbbox((0, 0), right_text, font=font)
+        left_w, left_h = b_left[2] - b_left[0], b_left[3] - b_left[1]
+        right_w, right_h = b_right[2] - b_right[0], b_right[3] - b_right[1]
+
+        dot_r = 5
+        gap = 18
+        total_w = left_w + gap + (dot_r * 2) + gap + right_w
+        text_h = max(left_h, right_h)
         pad_x, pad_y = 46, 16
-        badge_w, badge_h = text_w + pad_x * 2, text_h + pad_y * 2
+        badge_w, badge_h = total_w + pad_x * 2, text_h + pad_y * 2
         badge_x, badge_y = (1080 - badge_w) // 2, 130
 
         draw.rounded_rectangle(
@@ -170,7 +177,18 @@ class ProductionDirectorAgent:
             outline=(218, 165, 32, 240),  # Golden Rod #DAA520
             width=3
         )
-        draw.text((badge_x + pad_x, badge_y + pad_y - 2), title_text, font=font, fill=(255, 255, 255, 255))
+        curr_x = badge_x + pad_x
+        y_off = min(b_left[1], b_right[1])
+        text_y = badge_y + pad_y - y_off
+        draw.text((curr_x - b_left[0], text_y), left_text, font=font, fill=(255, 255, 255, 255))
+        curr_x += left_w + gap
+        dot_cy = badge_y + badge_h // 2
+        draw.ellipse(
+            [curr_x, dot_cy - dot_r, curr_x + dot_r * 2, dot_cy + dot_r],
+            fill=(255, 215, 0, 255)
+        )
+        curr_x += (dot_r * 2) + gap
+        draw.text((curr_x - b_right[0], text_y), right_text, font=font, fill=(255, 255, 255, 255))
         img.save(output_path)
 
     @classmethod
