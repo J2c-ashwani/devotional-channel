@@ -9,7 +9,8 @@
     "mahabharata_ep03",
     "ramayana_ep05",
     "ramayana_ep06",
-    "mahabharata_ep04"
+    "mahabharata_ep04",
+    "mahabharata_ep05"
   ],
   "daily_slots": {
     "2026-11-26_MAHABHARATA": "mahabharata_ep02",
@@ -17,6 +18,7 @@
     "2026-11-30_MAHABHARATA": "mahabharata_ep03",
     "2026-11-30_RAMAYANA": "ramayana_ep05",
     "2026-12-01_RAMAYANA": "ramayana_ep06",
-    "2026-12-01_MAHABHARATA": "mahabharata_ep04"
+    "2026-12-01_MAHABHARATA": "mahabharata_ep04",
+    "2026-12-02_MAHABHARATA": "mahabharata_ep05"
   }
 }
