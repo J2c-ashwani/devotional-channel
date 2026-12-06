@@ -72,3 +72,40 @@ def test_atomic_three_platform_certification_requires_all_channels():
         meta_res={"instagram_media_id": "ig_1", "facebook_video_id": "fb_1"},
     )
     assert complete["certified_published"] is True
+
+
+def test_metadata_seo_targets_track_tags_and_clean_titles():
+    from backend.app.modules.seo.metadata_gen import MetadataGenerator
+
+    ram_topic = {
+        "id": "ramayana_ep15",
+        "track": "RAMAYANA",
+        "episode_num": 15,
+        "title_hindi": "अशोक वाटिका में माता सीता और हनुमान भेंट: श्री राम की मुद्रिका का भावुक क्षण",
+    }
+    meta = MetadataGenerator.generate_metadata(
+        topic_data=ram_topic,
+        script_data={"narrative_body_hindi": "अशोक वाटिका प्रसंग"},
+        canonical_source={"epic_name": "Valmiki Ramayana", "source_edition": "Geeta Press"},
+        format_type="SHORT",
+    )
+    assert "रामायण भाग 15 #shorts" in meta["title_hindi"]
+    assert "Shiva Purana" not in meta["tags"]
+    assert "Mahabharat in Hindi" not in meta["tags"]
+    assert "Hanuman Ji" in meta["tags"]
+
+    mbh_topic = {
+        "id": "mahabharata_ep09",
+        "track": "MAHABHARATA",
+        "episode_num": 9,
+        "title_hindi": "कुरुसभा में द्रोपदी की पुकार: जब भगवान श्री कृष्ण ने अनंत वस्त्र से बचाई लाज",
+    }
+    meta_mbh = MetadataGenerator.generate_metadata(
+        topic_data=mbh_topic,
+        script_data={"narrative_body_hindi": "कुरुसभा प्रसंग"},
+        canonical_source={"epic_name": "Mahabharata", "source_edition": "BORI"},
+        format_type="SHORT",
+    )
+    assert "महाभारत भाग 9 #shorts" in meta_mbh["title_hindi"]
+    assert "Ramayana" not in meta_mbh["tags"]
+    assert "Shri Krishna" in meta_mbh["tags"]

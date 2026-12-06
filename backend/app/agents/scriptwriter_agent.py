@@ -24,8 +24,8 @@ class ScriptwriterAgent:
     """
 
     MIN_DURATION_SEC = 60.0
-    TARGET_DURATION_SEC = 75.0
-    MAX_DURATION_SEC = 90.0
+    TARGET_DURATION_SEC = 63.0
+    MAX_DURATION_SEC = 75.0
 
     def __init__(self):
         from pathlib import Path
@@ -72,18 +72,21 @@ Topic: {topic.get('title_hindi')}
 Canonical Source: {topic.get('epic_source', canonical_source.get('citation', 'Ancient Canonical Shastras'))}
 
 STRICT UNCOMPROMISING RULES (LOCKED FOR BOTH RAMAYANA & MAHABHARATA):
-1. DURATION & ACT BUDGET: Write a 6-Act Shorts screenplay of 12s-15s per scene (total 75s to 84s). NEVER rush into 20-30s!
+1. HIGH-RETENTION DURATION & ACT BUDGET: Write a tight 5-Act Shorts screenplay of 12s-14s per scene totaling 60s to 66s (never bloated 80s+ filler and never under 60s). Every second must move the emotion or stakes forward!
 2. PURE VERTEX TEXT-TO-VIDEO WORD-DENSITY CEILING (CRITICAL):
    - Spoken Hindi inside ANY 12s scene MUST be AT MOST 20 words total (finish by 10s leaving 2s natural music/pause).
-   - Spoken Hindi inside ANY 15s scene MUST be AT MOST 26 words total (finish by 13s leaving 2s buffer).
+   - Spoken Hindi inside ANY 14s-15s scene MUST be AT MOST 24 words total (finish by 12s leaving 2s buffer).
    - Exceeding 2.2 words/sec clips audio syllables on Vertex AI! Keep every spoken line concise, crisp, and punchy.
 3. PURE TALKING HEADS FOR CHARACTERS (ZERO THIRD-PERSON VOICEOVER FLATTENING):
    - Characters MUST speak their own Devanagari Hindi dialogue face-to-face on camera in talking-head close-ups with lip-sync.
-   - Kathavachak Narrator handles ONLY Act 1 opening context, brief scene bridges, and final Act epilogue + next-episode cliffhanger.
+   - Kathavachak Narrator handles ONLY Act 1 opening context and final Act epilogue + cliffhanger.
    - NEVER combine heavy third-person narration with character dialogue inside the same 7s beat — give every speaking character their own clean talking-head turn!
-4. ABSOLUTE CHARACTER & CHRONOLOGY CLARITY:
+4. SCROLL-STOPPING FRAME-01 VISUAL MAGNETISM & SAFETY (CRITICAL FOR CTR):
+   - Scene 1 (0-3s Shorts shelf thumbnail!) MUST open on a bright, radiant, awe-inspiring devotional or heroic subject in golden illumination (divine radiance of Shri Rama/Krishna, noble hero close-up, glowing ancient temple/battlefield dawn). NEVER open Scene 1 on a frightening demon/monster face or murky dark shadows!
+   - NEVER use graphic violence, dismemberment, or gory phrasing ("chop off", "behead", "cut nose", "blood", "काटी नाक", "गालियाँ", "खून") in visual descriptions or titles — portray karmic/dharmic confrontation with classical majesty so neither Vertex safety filters nor YouTube Shorts shelf throttling trigger.
+5. ABSOLUTE CHARACTER & CHRONOLOGY CLARITY:
    - Clearly establish who enters and why (e.g., Ganga returning Devavrata to Shantanu before Satyavati/Nishadaraj condition; King Janaka & Maharaja Dasharatha embracing before Varmala).
-5. SCRIPTURAL ICONOGRAPHY LOCK:
+6. SCRIPTURAL ICONOGRAPHY LOCK:
    - Prabhu Shri Rama strictly wears golden Surya-vamsha Kirita Mukuta studded with rubies/pearls ONLY (STRICTLY NO peacock feather / mayur pankh).
    - Shri Krishna wears Peacock Feather (Mayur Pankh) and yellow Pitambara.
    - Rajkumar Devavrata / Pitamaah Bhishma wears ivory-white and gold Kuru silk armor and golden headband crown.

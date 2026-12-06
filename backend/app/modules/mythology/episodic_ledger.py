@@ -123,7 +123,7 @@ RAMAYANA_SERIES: List[Dict[str, Any]] = [
         "id": "ramayana_ep12",
         "episode_num": 12,
         "track": "RAMAYANA",
-        "title_hindi": "किष्किंधा में सुग्रीव मैत्री और बालि वध: धर्म व मित्रता की अग्निपरीक्षा",
+        "title_hindi": "सुग्रीव मैत्री और बालि का अंत: धर्म व मित्रता की अग्निपरीक्षा",
         "title_english": "Alliance with Sugriva and the Fall of Vali",
         "epic_source": "Valmiki Ramayana (Kishkindha Kanda Sarga 5-18)",
         "completed": False
@@ -213,7 +213,7 @@ RAMAYANA_SERIES: List[Dict[str, Any]] = [
         "id": "ramayana_ep22",
         "episode_num": 22,
         "track": "RAMAYANA",
-        "title_hindi": "मेघनाद का मायावी युद्ध और लक्ष्मण द्वारा इंद्रजीत वध: सत्य की अमोघ विजय",
+        "title_hindi": "लक्ष्मण और इंद्रजीत का महासंग्राम: सत्य व संयम की अमोघ विजय",
         "title_english": "Lakshmana Defeats Indrajit in the Battle of Lanka",
         "epic_source": "Valmiki Ramayana (Yuddha Kanda Sarga 89-90)",
         "completed": False
@@ -222,7 +222,7 @@ RAMAYANA_SERIES: List[Dict[str, Any]] = [
         "id": "ramayana_ep23",
         "episode_num": 23,
         "track": "RAMAYANA",
-        "title_hindi": "आदित्य हृदय स्तोत्र और रावण वध: जब ब्रह्मबाण से हुआ अहंकार का अंत",
+        "title_hindi": "आदित्य हृदय स्तोत्र और अहंकारी रावण का अंत: धर्म की महाविजय",
         "title_english": "Aditya Hridayam and the Fall of Ravana",
         "epic_source": "Valmiki Ramayana (Yuddha Kanda Sarga 105-108)",
         "completed": False
@@ -360,7 +360,7 @@ MAHABHARATA_SERIES: List[Dict[str, Any]] = [
         "id": "mahabharata_ep13",
         "episode_num": 13,
         "track": "MAHABHARATA",
-        "title_hindi": "अभिमन्यु वध पर अर्जुन की प्रचंड प्रतिज्ञा और श्री कृष्ण की अद्भुत लीला",
+        "title_hindi": "अभिमन्यु की अमर वीरगति पर अर्जुन की प्रतिज्ञा और श्री कृष्ण की लीला",
         "title_english": "Arjuna's Vow and Krishna's Sunset Maya to Slay Jayadratha",
         "epic_source": "Mahabharata (Drona Parva Adhyaya 73-146)",
         "completed": False

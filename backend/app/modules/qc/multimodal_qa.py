@@ -143,7 +143,8 @@ class PostRenderMultimodalQA:
                         else ""
                     )
                     + "4. Spoken Hindi audio contains obvious garbled/non-Hindi gibberish words, severe mid-word cutoffs, or silent empty narration.\n"
-                    "5. Subtitles are cut off outside the 9:16 frame or heavily garbled.\n\n"
+                    "5. Subtitles are cut off outside the 9:16 frame or heavily garbled.\n"
+                    "6. Scene 1 (Shorts feed thumbnail!) opens on a pitch-dark murky frame or a grotesque/frightening monster face instead of a bright heroic/devotional focal shot.\n\n"
                     'Return STRICT JSON ONLY: {"passed": true/false, "failed_scenes": [1-based ints needing regeneration, empty if passed or header defect only], "badge_ok": true/false, "topic_match": true/false, "audio_ok": true/false, "iconography_ok": true/false, "reason": "concise summary"}'
                 )
             ]
